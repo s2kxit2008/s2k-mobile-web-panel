@@ -1,0 +1,3589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<title>Durex Modz — Next-Gen Gaming Portal</title>
+<link rel="icon" type="image/png" href="assets/durex-logo.png">
+<link rel="apple-touch-icon" href="assets/durex-logo.png">
+<!-- High-Performance Non-Blocking Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Tektur:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Tektur:wght@700;800;900&display=swap" media="print" onload="this.media='all'">
+<noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Tektur:wght@700;800;900&display=swap">
+</noscript>
+<style>
+:root {
+--bg-void: #070708;
+--bg-surface: #0a0a0c;
+--card-glass: rgba(13, 13, 16, 0.9);
+--card-border: rgba(31, 31, 36, 0.95);
+--card-border-glow: rgba(168, 85, 247, 0.45);
+/* Hyper Neon Cyber Palette */
+--neon-pink: #c084fc;
+--neon-pink-glow: rgba(192, 132, 252, 0.45);
+--neon-violet: #a855f7;
+--neon-violet-glow: rgba(168, 85, 247, 0.45);
+--neon-cyan: #c084fc;
+--neon-cyan-glow: rgba(192, 132, 252, 0.45);
+--neon-purple-deep: #7e22ce;
+--neon-amber: #fbbf24;
+--neon-emerald: #10b981;
+--whatsapp-green: #25D366;
+--whatsapp-glow: rgba(37, 211, 102, 0.4);
+--text-main: #f2f2f3;
+--text-sub: #a9a9b0;
+--text-faint: #6a6a72;
+--font-display: 'Tektur', 'Chakra Petch', sans-serif;
+--font-head: 'Tektur', 'Outfit', sans-serif;
+--font-cyber: 'Chakra Petch', sans-serif;
+--font-mono: 'JetBrains Mono', monospace;
+--font-body: 'Plus Jakarta Sans', sans-serif;
+}
+/* Tab Pane Display Control */
+.tab-pane {
+display: none !important;
+}
+.tab-pane.active {
+display: block !important;
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+html, body {
+background-color: var(--bg-void);
+color: var(--text-main);
+font-family: var(--font-body);
+min-height: 100vh;
+overflow-x: hidden;
+font-size: 15px;
+}
+body {
+display: flex;
+justify-content: center;
+position: relative;
+}
+/* Ambient Dynamic Aurora Background */
+.ambient-aurora {
+position: fixed;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+z-index: 0;
+}
+.aurora-orb {
+position: absolute;
+border-radius: 50%;
+filter: blur(110px);
+opacity: 0.35;
+animation: orbFloat 14s ease-in-out infinite alternate;
+}
+.orb-1 {
+width: 380px;
+height: 380px;
+background: radial-gradient(circle, #9333ea 0%, transparent 70%);
+top: -60px;
+left: -80px;
+animation-duration: 16s;
+}
+.orb-2 {
+width: 440px;
+height: 440px;
+background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+top: 25%;
+right: -120px;
+animation-duration: 18s;
+animation-delay: -4s;
+}
+.orb-3 {
+width: 360px;
+height: 360px;
+background: radial-gradient(circle, #7e22ce 0%, transparent 70%);
+bottom: 50px;
+left: -50px;
+animation-duration: 20s;
+animation-delay: -8s;
+}
+@keyframes orbFloat {
+0% { transform: translate(0, 0) scale(1); }
+50% { transform: translate(30px, 40px) scale(1.08); }
+100% { transform: translate(-20px, 20px) scale(0.95); }
+}
+/* Cyber Geometric Grid */
+.ambient-grid {
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(255, 19, 91, 0.035) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0, 245, 212, 0.035) 1px, transparent 1px);
+background-size: 38px 38px;
+pointer-events: none;
+z-index: 0;
+}
+/* Main Mobile App Frame */
+.app-container {
+width: 100%;
+max-width: 440px;
+min-height: 100vh;
+position: relative;
+z-index: 1;
+padding: 16px 16px 95px;
+display: flex;
+flex-direction: column;
+}
+/* Top Header Bar */
+.top-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 8px 4px 18px;
+}
+.brand-title-badge {
+font-family: var(--font-cyber);
+font-size: 22px;
+font-weight: 800;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: #ffffff;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+.brand-title-badge span.brand-glow {
+background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+filter: drop-shadow(0 0 12px var(--neon-pink-glow));
+}
+.top-ctrls {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.ctrl-btn {
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 12px;
+width: 38px;
+height: 38px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--text-sub);
+cursor: pointer;
+transition: all 0.25s ease;
+}
+.ctrl-btn:hover {
+border-color: var(--neon-cyan);
+color: var(--neon-cyan);
+background: rgba(0, 245, 212, 0.12);
+box-shadow: 0 0 15px rgba(0, 245, 212, 0.3);
+}
+.lang-chip {
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 7px 12px;
+border-radius: 12px;
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 255, 255, 0.1);
+color: var(--neon-cyan);
+font-family: var(--font-head);
+font-size: 13px;
+font-weight: 800;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.lang-chip:hover {
+border-color: var(--neon-cyan);
+box-shadow: 0 0 12px var(--neon-cyan-glow);
+}
+/* Status Strip */
+.status-strip {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 4px 14px;
+gap: 8px;
+}
+.status-pill-online {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 6px 14px;
+border-radius: 10px;
+background: rgba(16, 185, 129, 0.12);
+border: 1px solid rgba(16, 185, 129, 0.4);
+color: #34d399;
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 1px;
+text-transform: uppercase;
+white-space: nowrap;
+}
+.pulse-beacon {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(--neon-emerald);
+box-shadow: 0 0 12px var(--neon-emerald);
+animation: pulse-beacon 1.8s infinite;
+}
+@keyframes pulse-beacon {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.35; transform: scale(0.85); }
+}
+.servers-counter-pill {
+font-family: var(--font-mono);
+font-size: 10.5px;
+font-weight: 800;
+color: var(--neon-cyan);
+letter-spacing: 0.7px;
+text-transform: uppercase;
+background: rgba(0, 245, 212, 0.08);
+padding: 6px 10px;
+border-radius: 10px;
+border: 1px solid rgba(0, 245, 212, 0.25);
+text-align: right;
+}
+/* ========================================================
+DOUBLE-RING FUTURISTIC CYBER TACHOMETER
+======================================================== */
+.tachometer-card {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 26px 0 34px;
+position: relative;
+}
+.tachometer-wrap {
+position: relative;
+width: 245px;
+height: 245px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.tachometer-wrap::before {
+content: "";
+position: absolute;
+inset: -6px;
+border-radius: 50%;
+border: 2px dashed rgba(255, 19, 91, 0.2);
+animation: rotateEnergyRing 24s linear infinite;
+}
+@keyframes rotateEnergyRing {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+.tachometer-svg {
+transform: rotate(-90deg);
+width: 100%;
+height: 100%;
+}
+.track-circ {
+fill: none;
+stroke: rgba(255, 255, 255, 0.05);
+stroke-width: 6;
+stroke-dasharray: 4 6;
+}
+.progress-circ {
+fill: none;
+stroke: url(#cyberPrismGradient);
+stroke-width: 7;
+stroke-linecap: round;
+filter: drop-shadow(0 0 10px var(--neon-pink));
+transition: stroke-dashoffset 1s ease;
+}
+.tachometer-core {
+position: absolute;
+inset: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 2px;
+text-align: center;
+}
+.core-emblem-wrap {
+position: relative;
+width: 76px;
+height: 76px;
+margin-bottom: 8px;
+}
+.core-emblem-img {
+width: 100%;
+height: 100%;
+border-radius: 12px;
+object-fit: cover;
+border: 1.5px solid var(--neon-cyan);
+box-shadow: 0 0 25px rgba(0, 245, 212, 0.45), 0 0 45px rgba(139, 92, 246, 0.35);
+animation: coreBreath 3s ease-in-out infinite alternate;
+}
+@keyframes coreBreath {
+0% { transform: scale(1); filter: brightness(1); }
+100% { transform: scale(1.06); filter: brightness(1.25); }
+}
+.hud-countdown {
+font-family: var(--font-cyber);
+font-size: 29px;
+font-weight: 800;
+letter-spacing: 1.5px;
+color: #ffffff;
+text-shadow: 0 0 20px rgba(0, 245, 212, 0.45);
+}
+.hud-countdown-label {
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 2.5px;
+color: var(--neon-cyan);
+text-transform: uppercase;
+}
+/* Glassmorphic Cyber Cards */
+.cyber-glass-card {
+background: #0d0d10;
+border: 1px solid #1f1f24;
+clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+padding: 18px;
+margin-bottom: 14px;
+position: relative;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+transition: all 0.25s ease;
+}
+.cyber-glass-card:hover {
+border-color: rgba(0, 245, 212, 0.35);
+}
+/* Key Info Row */
+.key-spec-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 4px 4px 14px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+margin-bottom: 14px;
+gap: 10px;
+}
+.key-badge-box {
+display: flex;
+align-items: center;
+gap: 10px;
+min-width: 0;
+}
+.key-tag-label {
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 800;
+color: var(--neon-cyan);
+letter-spacing: 2px;
+flex-shrink: 0;
+}
+.key-code-text {
+font-family: var(--font-mono);
+font-size: 14.5px;
+font-weight: 800;
+color: #ffffff;
+letter-spacing: 0.8px;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+.btn-copy-chip {
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 8px 14px;
+background: #1c1c20;
+border: 1px solid rgba(255, 255, 255, 0.08);
+clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+color: var(--neon-cyan);
+font-family: var(--font-mono);
+font-size: 11.5px;
+font-weight: 800;
+letter-spacing: 0.08em;
+cursor: pointer;
+transition: all 0.25s ease;
+flex-shrink: 0;
+}
+.btn-copy-chip:hover {
+background: var(--neon-cyan);
+color: #070708;
+box-shadow: 0 0 12px var(--neon-cyan);
+transform: scale(1.03);
+}
+/* 3-Column Metadata Grid */
+.meta-spec-grid {
+display: grid;
+grid-template-columns: 1fr 1.3fr 1fr;
+gap: 10px;
+}
+.spec-item {
+display: flex;
+flex-direction: column;
+gap: 4px;
+min-width: 0;
+}
+.spec-label {
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 1.5px;
+color: var(--text-faint);
+text-transform: uppercase;
+}
+.spec-val {
+font-family: var(--font-head);
+font-size: 12px;
+font-weight: 700;
+color: #ffffff;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+/* ========================================================
+HIGH-VOLTAGE ANIMATED CTA
+======================================================== */
+.cta-master-launch {
+background: linear-gradient(135deg, #ff135b 0%, #8b5cf6 50%, #00f5d4 100%);
+background-size: 250% 250%;
+animation: gradientWave 5s ease infinite;
+border-radius: 18px;
+padding: 18px 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+text-decoration: none;
+color: #ffffff;
+box-shadow: 0 10px 35px rgba(255, 19, 91, 0.35), 0 0 45px rgba(0, 245, 212, 0.25);
+transition: all 0.25s ease;
+border: none;
+width: 100%;
+margin-bottom: 14px;
+position: relative;
+overflow: hidden;
+}
+@keyframes gradientWave {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+.cta-master-launch:hover {
+transform: translateY(-2px);
+box-shadow: 0 15px 45px rgba(255, 19, 91, 0.5), 0 0 60px rgba(0, 245, 212, 0.4);
+}
+.cta-master-launch:active {
+transform: scale(0.98);
+}
+.cta-headings {
+display: flex;
+flex-direction: column;
+gap: 3px;
+text-align: left;
+}
+.cta-title {
+font-family: var(--font-cyber);
+font-size: 20px;
+font-weight: 800;
+letter-spacing: 2px;
+text-transform: uppercase;
+text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.cta-caption {
+font-family: var(--font-body);
+font-size: 12px;
+font-weight: 600;
+opacity: 0.95;
+letter-spacing: 0.3px;
+}
+.cta-action-icon {
+width: 44px;
+height: 44px;
+border-radius: 14px;
+background: rgba(0, 0, 0, 0.4);
+display: flex;
+align-items: center;
+justify-content: center;
+color: #ffffff;
+backdrop-filter: blur(8px);
+border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* ========================================================
+TAB 2: FEATURES SCREEN
+======================================================== */
+.features-subbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 4px 14px;
+}
+.notice-txt {
+font-family: var(--font-mono);
+font-size: 12px;
+color: var(--text-faint);
+}
+.mods-counter-badge {
+font-family: var(--font-mono);
+font-size: 13px;
+font-weight: 800;
+color: var(--neon-pink);
+background: rgba(255, 19, 91, 0.12);
+padding: 4px 10px;
+border-radius: 8px;
+border: 1px solid rgba(255, 19, 91, 0.3);
+}
+.mod-card {
+background: #0d0d10;
+border: 1px solid #1f1f24;
+clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+padding: 16px 18px;
+margin-bottom: 12px;
+transition: all 0.2s ease;
+}
+.mod-card:hover {
+border-color: rgba(139, 92, 246, 0.4);
+}
+.mod-card-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 8px;
+}
+.mod-title-group {
+display: flex;
+align-items: center;
+gap: 8px;
+font-family: var(--font-cyber);
+font-size: 16px;
+font-weight: 800;
+letter-spacing: 1px;
+text-transform: uppercase;
+}
+.mod-num {
+color: var(--neon-pink);
+font-family: var(--font-mono);
+font-size: 13px;
+}
+.tag-pill-glow {
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 800;
+padding: 3px 7px;
+border-radius: 6px;
+text-transform: uppercase;
+}
+.tag-new {
+background: rgba(0, 245, 212, 0.15);
+color: var(--neon-cyan);
+border: 1px solid rgba(0, 245, 212, 0.35);
+}
+.tag-inverted {
+background: rgba(139, 92, 246, 0.15);
+color: #c084fc;
+border: 1px solid rgba(139, 92, 246, 0.35);
+}
+.mod-desc {
+font-size: 13px;
+color: var(--text-sub);
+line-height: 1.45;
+}
+/* Dummy Man Hit-Zone Target Calibration */
+.dummy-target-container {
+background: linear-gradient(180deg, rgba(12, 14, 22, 0.85) 0%, rgba(8, 9, 14, 0.95) 100%);
+border: 1px solid rgba(0, 255, 200, 0.2);
+border-radius: 10px;
+padding: 12px 14px;
+margin: 12px 0 14px;
+position: relative;
+overflow: hidden;
+box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+.dummy-target-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 8px;
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 1px;
+}
+.dummy-target-title {
+color: var(--neon-cyan);
+display: flex;
+align-items: center;
+gap: 6px;
+text-transform: uppercase;
+}
+.dummy-status-badge {
+background: rgba(0, 255, 200, 0.12);
+border: 1px solid var(--neon-cyan);
+color: var(--neon-cyan);
+padding: 2px 7px;
+border-radius: 4px;
+font-size: 10px;
+font-family: var(--font-mono);
+font-weight: 800;
+transition: all 0.25s ease;
+}
+.dummy-viewport {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+position: relative;
+padding: 4px 0;
+}
+.dummy-esp-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 1px;
+padding: 3px 10px;
+border-radius: 20px;
+background: rgba(0, 255, 100, 0.15);
+border: 1px solid #00ff66;
+color: #00ff66;
+margin-bottom: 8px;
+transition: all 0.3s ease;
+box-shadow: 0 0 10px rgba(0, 255, 100, 0.25);
+}
+.dummy-esp-badge.inactive {
+background: rgba(255, 255, 255, 0.05);
+border-color: rgba(255, 255, 255, 0.15);
+color: var(--text-faint);
+box-shadow: none;
+}
+.esp-sonar-ring {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: currentColor;
+display: inline-block;
+animation: sonarPulse 1.5s infinite;
+}
+@keyframes sonarPulse {
+0% { transform: scale(0.9); opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 100, 0.7); }
+70% { transform: scale(1.4); opacity: 0.8; box-shadow: 0 0 0 6px rgba(0, 255, 100, 0); }
+100% { transform: scale(0.9); opacity: 1; }
+}
+.dummy-canvas-wrap {
+position: relative;
+display: flex;
+justify-content: center;
+width: 100%;
+}
+.dummy-svg {
+max-width: 180px;
+width: 100%;
+height: auto;
+filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+user-select: none;
+}
+.hit-zone {
+fill: rgba(0, 255, 200, 0.12);
+stroke: rgba(0, 255, 200, 0.4);
+stroke-width: 1;
+transition: all 0.2s ease;
+cursor: pointer;
+}
+.hit-zone:hover {
+fill: rgba(0, 255, 200, 0.35);
+stroke: #00ffc8;
+filter: drop-shadow(0 0 6px #00ffc8);
+}
+.dummy-limbs {
+fill: rgba(255, 255, 255, 0.04);
+stroke: rgba(255, 255, 255, 0.14);
+stroke-width: 1;
+}
+#laser-line {
+transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#aim-crosshair {
+transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Cyberpunk Neon Toggle Switches */
+.cyber-switch {
+position: relative;
+display: inline-block;
+width: 46px;
+height: 25px;
+flex-shrink: 0;
+}
+.cyber-switch input {
+opacity: 0;
+width: 0;
+height: 0;
+}
+.cyber-slider {
+position: absolute;
+cursor: pointer;
+inset: 0;
+background-color: rgba(255, 255, 255, 0.08);
+border: 1px solid rgba(255, 255, 255, 0.15);
+transition: .3s;
+border-radius: 25px;
+}
+.cyber-slider:before {
+position: absolute;
+content: "";
+height: 17px;
+width: 17px;
+left: 3px;
+bottom: 3px;
+background-color: #94a3b8;
+transition: .3s;
+border-radius: 50%;
+}
+input:checked + .cyber-slider {
+background: linear-gradient(135deg, rgba(255, 19, 91, 0.3), rgba(0, 245, 212, 0.3));
+border-color: var(--neon-cyan);
+box-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+}
+input:checked + .cyber-slider:before {
+transform: translateX(21px);
+background-color: var(--neon-cyan);
+box-shadow: 0 0 12px var(--neon-cyan);
+}
+/* Mark Style Pills */
+.style-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+margin-top: 10px;
+}
+.hud-pill {
+padding: 10px 4px;
+clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+background: #16161a;
+border: none;
+font-family: var(--font-cyber);
+font-size: 11px;
+font-weight: 700;
+color: #8b8b92;
+cursor: pointer;
+text-align: center;
+transition: all 0.2s ease;
+}
+.hud-pill.active {
+background: #ededed;
+color: #070708;
+font-weight: 800;
+box-shadow: 0 0 15px rgba(255, 255, 255, 0.45);
+}
+/* ========================================================
+TAB 3: MANAGE ACTION CARDS & DOCUMENTATION
+======================================================== */
+.action-link-card {
+background: #0d0d10;
+border: 1px solid #1f1f24;
+clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+padding: 16px 18px;
+margin-bottom: 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+text-decoration: none;
+transition: all 0.2s ease;
+}
+.action-link-card:hover {
+border-color: rgba(0, 245, 212, 0.35);
+background: #111114;
+transform: translateX(4px);
+}
+.card-text-block {
+display: flex;
+flex-direction: column;
+gap: 4px;
+text-align: left;
+}
+.card-header-line {
+font-family: var(--font-cyber);
+font-size: 15px;
+font-weight: 800;
+letter-spacing: 1px;
+color: #ffffff;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.card-sub-url {
+font-family: var(--font-mono);
+font-size: 11px;
+color: var(--text-faint);
+}
+.arrow-glyph {
+color: var(--text-faint);
+font-size: 18px;
+transition: transform 0.2s ease;
+}
+.action-link-card:hover .arrow-glyph {
+color: var(--neon-cyan);
+transform: translateX(4px);
+}
+.danger-card {
+border-color: rgba(244, 63, 94, 0.35);
+background: rgba(244, 63, 94, 0.06);
+}
+.danger-card:hover {
+border-color: var(--neon-pink);
+background: rgba(244, 63, 94, 0.15);
+}
+.danger-card .card-header-line {
+color: #fda4af;
+}
+/* ========================================================
+SCREEN 0: CYBER GATEWAY UNLOCK
+======================================================== */
+.gateway-unlock-screen {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 30px 10px;
+text-align: center;
+min-height: 85vh;
+}
+.gateway-logo-wrap {
+position: relative;
+width: 160px;
+height: 160px;
+margin-bottom: 22px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.gateway-logo-wrap::before {
+content: "";
+position: absolute;
+inset: -6px;
+border-radius: 20px;
+border: 2px solid rgba(168, 85, 247, 0.6);
+box-shadow: 0 0 35px rgba(168, 85, 247, 0.45), inset 0 0 16px rgba(192, 132, 252, 0.2);
+pointer-events: none;
+}
+.gateway-logo-img {
+width: 100%;
+height: 100%;
+border-radius: 16px;
+object-fit: cover;
+border: 1.5px solid rgba(255, 255, 255, 0.25);
+box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85), 0 0 45px rgba(168, 85, 247, 0.5);
+filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.35));
+animation: coreBreath 3s ease-in-out infinite alternate;
+}
+.gateway-title {
+font-family: var(--font-display);
+font-size: 42px;
+font-weight: 900;
+letter-spacing: 0.18em;
+color: #ededed;
+margin-bottom: 6px;
+text-transform: uppercase;
+text-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+}
+.gateway-title span {
+background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+filter: drop-shadow(0 0 16px rgba(0, 245, 212, 0.6));
+}
+.gateway-subtitle {
+font-family: var(--font-mono);
+font-size: 11.5px;
+font-weight: 600;
+letter-spacing: 0.08em;
+color: #6a6a72;
+margin-bottom: 32px;
+text-transform: lowercase;
+}
+.gateway-form-card {
+width: 100%;
+background: #0d0d10;
+border: 1px solid #1f1f24;
+clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+padding: 24px 20px;
+margin-bottom: 20px;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+text-align: left;
+}
+.gateway-input-label {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 700;
+color: #8b8b92;
+letter-spacing: 0.12em;
+margin-bottom: 12px;
+text-transform: uppercase;
+}
+.gateway-input-label-left {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.gateway-input-label .ph-accent-dot {
+width: 6px;
+height: 6px;
+background: var(--neon-cyan);
+box-shadow: 0 0 8px var(--neon-cyan);
+display: inline-block;
+}
+.gateway-random-tag {
+font-size: 9.5px;
+color: #f43f5e;
+background: rgba(244, 63, 94, 0.12);
+border: 1px solid rgba(244, 63, 94, 0.35);
+padding: 2px 7px;
+border-radius: 4px;
+letter-spacing: 0.08em;
+}
+.gateway-input-box {
+position: relative;
+display: flex;
+align-items: center;
+background: #1f1f24;
+clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+padding: 1.5px;
+transition: all 0.2s ease;
+}
+.gateway-input-box:focus-within {
+background: var(--neon-cyan);
+box-shadow: 0 0 15px rgba(0, 245, 212, 0.35);
+}
+.gateway-key-field {
+width: 100%;
+height: 56px;
+background: #0e0e11;
+clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+border: none;
+padding: 0 148px 0 14px;
+color: #f2f2f3;
+font-family: var(--font-mono);
+font-size: 13.5px;
+font-weight: 700;
+letter-spacing: 0.05em;
+outline: none;
+}
+.gateway-key-field::placeholder {
+color: #3d3d44;
+font-weight: 500;
+}
+.gateway-input-actions {
+position: absolute;
+right: 8px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+.gateway-paste-btn {
+height: 38px;
+padding: 0 11px;
+background: #1c1c20;
+border: none;
+clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+color: #c9c9cf;
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.06em;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.gateway-paste-btn:hover {
+background: var(--neon-cyan);
+color: #070708;
+box-shadow: 0 0 12px var(--neon-cyan);
+}
+.gateway-random-btn {
+background: rgba(244, 63, 94, 0.16);
+color: #fda4af;
+border: 1px solid rgba(244, 63, 94, 0.35);
+}
+.gateway-random-btn:hover {
+background: #f43f5e;
+color: #ffffff;
+box-shadow: 0 0 12px rgba(244, 63, 94, 0.6);
+}
+.gateway-master-submit {
+width: 100%;
+min-height: 60px;
+clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+background: #ededed;
+color: #070708;
+border: none;
+font-family: var(--font-display);
+font-size: 18px;
+font-weight: 900;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+margin-top: 18px;
+box-shadow: 0 0 25px rgba(237, 237, 237, 0.35);
+}
+.gateway-master-submit:hover {
+background: #ffffff;
+box-shadow: 0 0 35px rgba(255, 255, 255, 0.6);
+transform: scale(1.015);
+}
+.gateway-master-submit:active {
+transform: scale(0.985);
+}
+.ph-footnotes {
+display: flex;
+flex-direction: column;
+gap: 4px;
+text-align: center;
+margin-top: 14px;
+}
+.ph-footnotes .fn-seller {
+font-family: var(--font-body);
+font-size: 13px;
+color: #a9a9b0;
+}
+.ph-footnotes .fn-timer {
+font-family: var(--font-body);
+font-size: 12px;
+color: #5d5d64;
+}
+.ph-scanlines {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 999;
+background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+background-size: 100% 4px;
+opacity: 0.45;
+}
+.ph-watermark-wrap {
+position: fixed;
+top: -60px;
+left: 50%;
+transform: translateX(-50%);
+width: 580px;
+height: 580px;
+opacity: 0.038;
+pointer-events: none;
+z-index: 0;
+}
+.ph-watermark-wrap img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+/* ========================================================
+FIXED FLOATING DOCK BOTTOM NAVIGATION
+======================================================== */
+.dock-nav {
+position: fixed;
+bottom: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 100%;
+max-width: 440px;
+height: 64px;
+background: #070708;
+border-top: 1px solid #16161a;
+border-radius: 0;
+display: flex;
+align-items: center;
+justify-content: space-around;
+padding: 0 10px;
+z-index: 99;
+}
+.dock-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 5px;
+flex: 1;
+height: 100%;
+background: none;
+border: none;
+color: #66666d;
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+position: relative;
+transition: all 0.2s ease;
+}
+.dock-item svg {
+width: 20px;
+height: 20px;
+transition: all 0.2s ease;
+}
+.dock-item.active {
+color: #ededed;
+}
+.dock-item.active svg {
+color: var(--neon-cyan);
+filter: drop-shadow(0 0 10px var(--neon-cyan));
+transform: translateY(-1px);
+}
+.dock-active-glow {
+position: absolute;
+top: 0;
+width: 36px;
+height: 2px;
+background: var(--neon-cyan);
+box-shadow: 0 0 12px var(--neon-cyan);
+display: none;
+}
+.dock-item.active .dock-active-glow {
+display: block;
+}
+/* Toast Alert */
+.cyber-toast {
+position: fixed;
+top: 20px;
+left: 50%;
+transform: translateX(-50%) translateY(-100px);
+background: rgba(11, 16, 32, 0.95);
+border: 1px solid var(--neon-cyan);
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px var(--neon-cyan-glow);
+backdrop-filter: blur(14px);
+border-radius: 14px;
+padding: 12px 22px;
+display: flex;
+align-items: center;
+gap: 10px;
+color: #ffffff;
+font-family: var(--font-head);
+font-size: 13px;
+font-weight: 800;
+z-index: 1000;
+opacity: 0;
+transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+pointer-events: none;
+}
+.cyber-toast.show {
+transform: translateX(-50%) translateY(0);
+opacity: 1;
+}
+/* Modal Overlay */
+.modal-shade {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.85);
+backdrop-filter: blur(10px);
+z-index: 100;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+.modal-shade.active {
+display: flex;
+}
+.modal-window {
+background: var(--bg-surface);
+border: 1px solid var(--neon-cyan);
+border-radius: 20px;
+max-width: 400px;
+width: 100%;
+padding: 24px;
+box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px var(--neon-cyan-glow);
+}
+.modal-step-row {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+font-size: 13px;
+color: var(--text-sub);
+line-height: 1.45;
+margin-bottom: 12px;
+}
+.modal-num-badge {
+width: 24px;
+height: 24px;
+border-radius: 50%;
+background: rgba(0, 245, 212, 0.15);
+border: 1px solid var(--neon-cyan);
+color: var(--neon-cyan);
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 800;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+/* Device Box */
+.device-box {
+background: #0d0d10;
+border: 1px solid #1f1f24;
+clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+padding: 16px 18px;
+margin-bottom: 14px;
+transition: all 0.2s ease;
+}
+.device-box:hover {
+border-color: rgba(0, 245, 212, 0.35);
+}
+.device-box-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 10px;
+}
+.device-status-badge {
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 800;
+padding: 3px 8px;
+border-radius: 6px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.badge-locked {
+background: rgba(0, 245, 212, 0.12);
+color: var(--neon-cyan);
+border: 1px solid rgba(0, 245, 212, 0.35);
+}
+.device-info-name {
+font-family: var(--font-cyber);
+font-size: 15px;
+font-weight: 800;
+color: #ffffff;
+margin-bottom: 4px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.device-info-hwid {
+font-family: var(--font-mono);
+font-size: 11px;
+color: var(--text-faint);
+word-break: break-all;
+}
+.btn-reset-device {
+margin-top: 14px;
+width: 100%;
+padding: 11px 14px;
+background: rgba(255, 19, 91, 0.12);
+border: 1px solid rgba(255, 19, 91, 0.4);
+clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+color: var(--neon-pink);
+font-family: var(--font-cyber);
+font-size: 12px;
+font-weight: 800;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+.btn-reset-device:hover:not(:disabled) {
+background: var(--neon-pink);
+color: #ffffff;
+box-shadow: 0 0 18px var(--neon-pink-glow);
+}
+.btn-reset-device:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+background: rgba(255, 255, 255, 0.05);
+border-color: rgba(255, 255, 255, 0.1);
+color: var(--text-faint);
+}
+/* Skin / Cloth Changer UI */
+.skin-slots-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+margin-top: 12px;
+}
+.skin-slot-card {
+background: rgba(16, 16, 22, 0.9);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 12px;
+padding: 10px;
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+transition: all 0.2s ease;
+text-align: left;
+width: 100%;
+color: #fff;
+}
+.skin-slot-card:hover:not(:disabled) {
+border-color: var(--neon-cyan);
+box-shadow: 0 0 14px rgba(0, 245, 212, 0.2);
+transform: translateY(-1px);
+}
+.skin-slot-card.equipped {
+border-color: rgba(168, 85, 247, 0.6);
+background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(16, 16, 22, 0.95));
+}
+.skin-slot-card:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+}
+.skin-slot-thumb {
+width: 44px;
+height: 44px;
+border-radius: 8px;
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 255, 255, 0.08);
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+overflow: hidden;
+font-size: 20px;
+}
+.skin-slot-thumb img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+.skin-slot-meta {
+min-width: 0;
+flex: 1;
+}
+.skin-slot-label {
+font-family: var(--font-mono);
+font-size: 9.5px;
+font-weight: 800;
+color: var(--neon-cyan);
+letter-spacing: 1px;
+text-transform: uppercase;
+}
+.skin-slot-name {
+font-size: 12px;
+font-weight: 700;
+color: #f4f4f5;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+margin-top: 2px;
+}
+.skin-slot-id {
+font-family: var(--font-mono);
+font-size: 10px;
+color: #71717a;
+margin-top: 1px;
+}
+.skin-picker-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+max-height: 330px;
+overflow-y: auto;
+padding-right: 4px;
+margin: 10px 0;
+}
+.skin-picker-item {
+background: rgba(24, 24, 30, 0.9);
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-radius: 10px;
+padding: 8px 6px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 5px;
+cursor: pointer;
+text-align: center;
+color: #fff;
+transition: border-color 0.15s, transform 0.15s;
+}
+.skin-picker-item:hover {
+border-color: var(--neon-cyan);
+transform: translateY(-1px);
+}
+.skin-picker-item.selected {
+border-color: #22c55e;
+background: rgba(34, 197, 94, 0.14);
+}
+.skin-picker-item.rarity-8 { border-color: rgba(244, 63, 94, 0.55); }
+.skin-picker-item.rarity-7 { border-color: rgba(250, 204, 21, 0.45); }
+.skin-picker-item.rarity-6 { border-color: rgba(168, 85, 247, 0.4); }
+.skin-picker-icon-badge {
+width: 48px;
+height: 48px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+border-radius: 6px;
+background: rgba(0, 0, 0, 0.35);
+}
+.skin-picker-name {
+font-size: 10.5px;
+font-weight: 600;
+line-height: 1.25;
+color: #e4e4e7;
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+word-break: break-word;
+}
+.skin-picker-id {
+font-family: var(--font-mono);
+font-size: 9px;
+color: #71717a;
+}
+/* Update Notes Modal */
+.update-list-container {
+max-height: 380px;
+overflow-y: auto;
+padding-right: 4px;
+margin: 14px 0 20px;
+}
+.update-list-container::-webkit-scrollbar {
+width: 4px;
+}
+.update-list-container::-webkit-scrollbar-thumb {
+background: rgba(0, 245, 212, 0.4);
+border-radius: 2px;
+}
+.update-item-card {
+background: rgba(22, 22, 26, 0.7);
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-radius: 10px;
+padding: 12px 14px;
+margin-bottom: 10px;
+}
+.update-ver-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 5px;
+}
+.update-ver-tag {
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 800;
+color: var(--neon-pink);
+background: rgba(255, 19, 91, 0.15);
+padding: 2px 7px;
+border-radius: 4px;
+border: 1px solid rgba(255, 19, 91, 0.3);
+}
+.update-ver-title {
+font-family: var(--font-cyber);
+font-size: 13px;
+font-weight: 700;
+color: #ffffff;
+}
+.update-ver-body {
+font-size: 12px;
+color: var(--text-sub);
+line-height: 1.45;
+}
+/* ========================================================
+BLACK ANIMATED STEALTH UI (ZeroX Modz & Durex Modz ONLY)
+======================================================== */
+body.theme-black-anim {
+--bg-void: #000000;
+--bg-surface: #040406;
+--card-glass: rgba(7, 7, 10, 0.94);
+--card-border: rgba(255, 255, 255, 0.08);
+--card-border-glow: rgba(244, 63, 94, 0.45);
+--neon-pink: #f43f5e;
+--neon-pink-glow: rgba(244, 63, 94, 0.45);
+--neon-violet: #d4d4d8;
+--neon-violet-glow: rgba(212, 212, 216, 0.25);
+--neon-cyan: #f4f4f5;
+--neon-cyan-glow: rgba(255, 255, 255, 0.3);
+background-color: #000000;
+}
+body.theme-black-anim .ambient-aurora {
+background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.03) 0%, #000000 68%);
+}
+body.theme-black-anim .orb-1 {
+background: radial-gradient(circle, rgba(244, 63, 94, 0.22) 0%, transparent 72%);
+opacity: 0.45;
+animation: blackOrbDrift 13s ease-in-out infinite alternate;
+}
+body.theme-black-anim .orb-2 {
+background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 72%);
+opacity: 0.35;
+animation: blackOrbDrift 17s ease-in-out infinite alternate-reverse;
+}
+body.theme-black-anim .orb-3 {
+background: radial-gradient(circle, rgba(161, 161, 170, 0.14) 0%, transparent 72%);
+opacity: 0.4;
+animation: blackOrbDrift 19s ease-in-out infinite alternate;
+}
+@keyframes blackOrbDrift {
+0% { transform: translate(0, 0) scale(1); opacity: 0.28; }
+50% { transform: translate(26px, -24px) scale(1.12); opacity: 0.5; }
+100% { transform: translate(-22px, 28px) scale(0.94); opacity: 0.32; }
+}
+body.theme-black-anim .ambient-grid {
+background-image:
+linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+linear-gradient(90deg, rgba(244, 63, 94, 0.04) 1px, transparent 1px);
+background-size: 36px 36px;
+animation: blackGridScroll 18s linear infinite;
+mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 25%, transparent 85%);
+-webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 25%, transparent 85%);
+}
+@keyframes blackGridScroll {
+0% { background-position: 0 0, 0 0; }
+100% { background-position: 36px 72px, 36px 72px; }
+}
+body.theme-black-anim .ph-scanlines {
+opacity: 0.45;
+background: repeating-linear-gradient(
+to bottom,
+rgba(255, 255, 255, 0.015) 0px,
+rgba(255, 255, 255, 0.015) 1px,
+transparent 1px,
+transparent 4px
+);
+}
+body.theme-black-anim .brand-title-badge span.brand-glow {
+background: linear-gradient(90deg, #ffffff 0%, #f43f5e 48%, #ffffff 100%);
+background-size: 200% auto;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: blackTextShine 3.6s linear infinite;
+filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.45));
+}
+@keyframes blackTextShine {
+0% { background-position: 0% center; }
+100% { background-position: 200% center; }
+}
+body.theme-black-anim .gateway-title span {
+background: linear-gradient(90deg, #ffffff 0%, #f43f5e 50%, #d4d4d8 100%);
+background-size: 200% auto;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: blackTextShine 3.8s linear infinite;
+filter: drop-shadow(0 0 18px rgba(244, 63, 94, 0.45));
+}
+body.theme-black-anim .gateway-logo-img,
+body.theme-black-anim .core-emblem-img {
+border-radius: 6px;
+border: 2px solid rgba(255, 255, 255, 0.42);
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 255, 255, 0.14), 0 0 18px rgba(244, 63, 94, 0.25);
+animation: blackCorePulse 3.2s ease-in-out infinite alternate;
+}
+/* Square Emblem + High-Contrast Timer Card */
+body.theme-black-anim .tachometer-card {
+padding: 14px 0 18px;
+}
+body.theme-black-anim .black-timer-panel {
+width: 100%;
+background: linear-gradient(155deg, rgba(22, 22, 28, 0.94) 0%, rgba(10, 10, 14, 0.98) 100%);
+border: 1px solid rgba(255, 255, 255, 0.18);
+border-radius: 14px;
+padding: 18px 18px 16px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+position: relative;
+overflow: hidden;
+box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 28px rgba(244, 63, 94, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+body.theme-black-anim .black-timer-panel::after {
+content: "";
+position: absolute;
+top: -100%;
+left: -60%;
+width: 45%;
+height: 300%;
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+transform: rotate(25deg);
+animation: blackCardSheen 6s ease-in-out infinite;
+pointer-events: none;
+}
+body.theme-black-anim .core-emblem-wrap {
+width: 92px;
+height: 92px;
+margin-bottom: 0;
+border-radius: 6px;
+}
+body.theme-black-anim .hud-countdown {
+font-family: var(--font-display);
+font-size: 36px;
+font-weight: 900;
+letter-spacing: 2px;
+color: #ffffff;
+line-height: 1.05;
+text-shadow: 0 0 18px rgba(255, 255, 255, 0.55), 0 0 30px rgba(244, 63, 94, 0.35);
+}
+body.theme-black-anim .hud-countdown-label {
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 2.8px;
+color: #f4f4f5;
+background: rgba(255, 255, 255, 0.08);
+border: 1px solid rgba(255, 255, 255, 0.16);
+padding: 4px 12px;
+border-radius: 999px;
+}
+body.theme-black-anim .black-timer-bar-track {
+width: 100%;
+max-width: 260px;
+height: 5px;
+background: rgba(255, 255, 255, 0.1);
+border-radius: 999px;
+overflow: hidden;
+}
+body.theme-black-anim .black-timer-bar-fill {
+height: 100%;
+width: 82%;
+border-radius: 999px;
+background: linear-gradient(90deg, #ffffff 0%, #f43f5e 100%);
+box-shadow: 0 0 12px rgba(244, 63, 94, 0.7);
+transition: width 0.8s ease;
+}
+body.theme-black-anim .v2-region-bar {
+background: linear-gradient(155deg, rgba(20, 20, 26, 0.95), rgba(10, 10, 14, 0.98)) !important;
+border: 1px solid rgba(255, 255, 255, 0.16) !important;
+border-radius: 12px !important;
+padding: 9px 12px !important;
+}
+body.theme-black-anim .v2-region-bar label {
+color: #e4e4e7 !important;
+font-family: var(--font-mono);
+font-size: 11px !important;
+letter-spacing: 1px !important;
+}
+body.theme-black-anim #happy-v2-region {
+background: #09090c !important;
+color: #ffffff !important;
+border: 1px solid rgba(255, 255, 255, 0.24) !important;
+font-family: var(--font-body);
+font-size: 12.5px !important;
+padding: 7px 10px !important;
+max-width: 245px !important;
+}
+@keyframes blackCorePulse {
+0% { transform: scale(1); filter: brightness(0.96) drop-shadow(0 0 8px rgba(255,255,255,0.12)); }
+100% { transform: scale(1.05); filter: brightness(1.12) drop-shadow(0 0 18px rgba(244,63,94,0.35)); }
+}
+body.theme-black-anim .cyber-glass-card,
+body.theme-black-anim .gateway-form-card,
+body.theme-black-anim .mod-card {
+background: linear-gradient(155deg, rgba(12, 12, 16, 0.96) 0%, rgba(3, 3, 5, 0.99) 100%);
+border: 1px solid rgba(255, 255, 255, 0.09);
+box-shadow: 0 14px 36px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+position: relative;
+overflow: hidden;
+}
+body.theme-black-anim .cyber-glass-card::after,
+body.theme-black-anim .gateway-form-card::after {
+content: "";
+position: absolute;
+top: -100%;
+left: -60%;
+width: 45%;
+height: 300%;
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), transparent);
+transform: rotate(25deg);
+animation: blackCardSheen 6.5s ease-in-out infinite;
+pointer-events: none;
+}
+@keyframes blackCardSheen {
+0%, 55% { left: -75%; opacity: 0; }
+70% { opacity: 1; }
+100% { left: 145%; opacity: 0; }
+}
+body.theme-black-anim .cyber-glass-card:hover,
+body.theme-black-anim .mod-card:hover {
+border-color: rgba(244, 63, 94, 0.42);
+box-shadow: 0 14px 36px rgba(0, 0, 0, 0.95), 0 0 22px rgba(244, 63, 94, 0.14);
+}
+body.theme-black-anim .cta-happy-v2 {
+background: linear-gradient(125deg, #121218 0%, #1c1c25 45%, #26101a 75%, #121218 100%) !important;
+background-size: 240% 240% !important;
+animation: gradientWave 4.5s ease infinite !important;
+min-height: 74px !important;
+padding: 15px 20px !important;
+border-radius: 14px !important;
+border: 1.5px solid rgba(255, 255, 255, 0.32) !important;
+box-shadow: 0 12px 34px rgba(0, 0, 0, 0.9), 0 0 26px rgba(244, 63, 94, 0.28) !important;
+}
+body.theme-black-anim .cta-happy-v2 .cta-title {
+font-family: var(--font-display) !important;
+font-size: 20px !important;
+font-weight: 900 !important;
+letter-spacing: 1.8px !important;
+color: #ffffff !important;
+text-shadow: 0 0 16px rgba(255, 255, 255, 0.45) !important;
+}
+body.theme-black-anim .cta-happy-v2 .cta-caption {
+font-size: 12px !important;
+font-weight: 600 !important;
+color: #d4d4d8 !important;
+margin-top: 4px !important;
+}
+body.theme-black-anim .cta-happy-v2 .cta-action-icon {
+width: 46px !important;
+height: 46px !important;
+border-radius: 12px !important;
+color: #ffffff !important;
+border: 1px solid rgba(244, 63, 94, 0.55) !important;
+background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(255, 255, 255, 0.08)) !important;
+box-shadow: 0 0 14px rgba(244, 63, 94, 0.35);
+}
+body.theme-black-anim .gateway-master-submit {
+background: linear-gradient(90deg, #ffffff 0%, #e4e4e7 50%, #ffffff 100%);
+background-size: 200% auto;
+color: #000000;
+animation: blackTextShine 3s linear infinite;
+box-shadow: 0 0 24px rgba(255, 255, 255, 0.28);
+}
+body.theme-black-anim input:checked + .cyber-slider {
+background: linear-gradient(135deg, rgba(244, 63, 94, 0.38), rgba(255, 255, 255, 0.22));
+border-color: #f43f5e;
+box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
+}
+body.theme-black-anim input:checked + .cyber-slider:before {
+background-color: #ffffff;
+box-shadow: 0 0 8px #ffffff;
+}
+body.theme-black-anim .hud-pill.active {
+background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(24, 24, 27, 0.95));
+border-color: #f43f5e;
+color: #ffffff;
+box-shadow: 0 0 14px rgba(244, 63, 94, 0.35);
+}
+/* Tactical Animated Dummy Aimlock HUD */
+body.theme-black-anim .dummy-target-container {
+background: radial-gradient(circle at 58% 44%, rgba(244, 63, 94, 0.08) 0%, rgba(5, 5, 8, 0.98) 65%, #000000 100%);
+border: 1px solid rgba(255, 255, 255, 0.14);
+border-radius: 14px;
+padding: 14px;
+box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.9), 0 8px 26px rgba(0, 0, 0, 0.7);
+}
+body.theme-black-anim .dummy-target-container::before {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+height: 46px;
+animation: dummyRadarSweep 3.4s linear infinite;
+pointer-events: none;
+}
+@keyframes dummyRadarSweep {
+0% { transform: translateY(-48px); opacity: 0; }
+20% { opacity: 0.7; }
+80% { opacity: 0.7; }
+100% { transform: translateY(290px); opacity: 0; }
+}
+body.theme-black-anim .dummy-svg {
+max-width: 224px;
+filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.9));
+}
+body.theme-black-anim .hit-zone {
+fill: rgba(255, 255, 255, 0.07);
+stroke: rgba(255, 255, 255, 0.24);
+stroke-width: 1.1;
+transition: all 0.22s ease;
+}
+body.theme-black-anim .hit-zone:hover,
+body.theme-black-anim .hit-zone.hit-zone-active {
+fill: rgba(0, 255, 200, 0.28);
+stroke: #00ffc8;
+filter: drop-shadow(0 0 8px rgba(0, 255, 200, 0.7));
+}
+body.theme-black-anim .hit-zone.hit-zone-critical {
+fill: rgba(244, 63, 94, 0.38);
+stroke: #ff2a5f;
+filter: drop-shadow(0 0 10px rgba(255, 42, 95, 0.85));
+}
+body.theme-black-anim .dummy-limbs {
+fill: rgba(255, 255, 255, 0.045);
+stroke: rgba(255, 255, 255, 0.17);
+stroke-width: 1;
+}
+@keyframes reticleSpin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+.reticle-spin-ring {
+transform-origin: 0px 0px;
+animation: reticleSpin 7s linear infinite;
+}
+.dummy-hud-telemetry {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 6px;
+width: 100%;
+margin-top: 8px;
+padding-top: 8px;
+border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dummy-tele-cell {
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.07);
+border-radius: 6px;
+padding: 5px 6px;
+text-align: center;
+}
+.dummy-tele-k {
+display: block;
+font-family: var(--font-mono);
+font-size: 8.5px;
+color: #71717a;
+letter-spacing: 0.8px;
+}
+.dummy-tele-v {
+display: block;
+font-family: var(--font-mono);
+font-size: 10.5px;
+font-weight: 800;
+color: #ffffff;
+margin-top: 1px;
+}
+body.theme-black-anim #aim-pct-slider {
+-webkit-appearance: none;
+appearance: none;
+height: 8px;
+border-radius: 999px;
+background: linear-gradient(90deg, #27272a 0%, #52525b 55%, #f43f5e 100%);
+outline: none;
+border: 1px solid rgba(255, 255, 255, 0.14);
+}
+body.theme-black-anim #aim-pct-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 20px;
+height: 20px;
+border-radius: 50%;
+background: #ffffff;
+border: 2.5px solid #f43f5e;
+box-shadow: 0 0 12px rgba(244, 63, 94, 0.85);
+cursor: pointer;
+}
+body.theme-black-anim .aim-rate-pill {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 1px;
+padding: 6px 4px;
+font-size: 11px;
+font-weight: 800;
+background: rgba(14, 14, 18, 0.95);
+border: 1px solid rgba(255, 255, 255, 0.1);
+color: #a1a1aa;
+border-radius: 8px;
+}
+body.theme-black-anim .aim-rate-pill span.pill-sub {
+font-size: 8px;
+letter-spacing: 0.6px;
+opacity: 0.78;
+}
+</style>
+</head>
+<body class="theme-black-anim">
+<!-- SVG Gradients Definition -->
+<svg width="0" height="0" style="position:absolute;">
+<defs>
+<linearGradient id="cyberPrismGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#c084fc" />
+<stop offset="50%" stop-color="#a855f7" />
+<stop offset="100%" stop-color="#7e22ce" />
+</linearGradient>
+</defs>
+</svg>
+<!-- Ambient Aurora & Grid -->
+<div class="ambient-aurora">
+<div class="aurora-orb orb-1"></div>
+<div class="aurora-orb orb-2"></div>
+<div class="aurora-orb orb-3"></div>
+</div>
+<div class="ambient-grid"></div>
+<div class="ph-scanlines"></div>
+<div class="ph-watermark-wrap">
+<img src="assets/durex-logo.png" alt="watermark">
+</div>
+<canvas id="ambient-cyber-canvas" style="position:fixed; inset:0; pointer-events:none; z-index:0; width:100%; height:100%;"></canvas>
+<!-- Toast Notification -->
+<div id="toast" class="cyber-toast">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<span id="toast-text">Durex Modz Notification</span>
+</div>
+<!-- Getting Started Modal -->
+<div id="modal-guide" class="modal-shade">
+<div class="modal-window">
+<div style="font-family:var(--font-cyber); font-size:20px; font-weight:800; color:#fff; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+<span>Durex Modz ACTIVATION GUIDE</span>
+</div>
+<div style="margin: 16px 0 20px;">
+<div class="modal-step-row">
+<span class="modal-num-badge">1</span>
+<span>Tap <strong>ADD TO HIDDIFY</strong> or download <strong>Durex Modz APK</strong> to auto-import VIP servers into Hiddify.</span>
+</div>
+<div class="modal-step-row">
+<span class="modal-num-badge">2</span>
+<span>Select <strong>01. INDIA DUREX 01</strong> for the lowest ping.</span>
+</div>
+<div class="modal-step-row">
+<span class="modal-num-badge">3</span>
+<span>Tap the center power button to turn ON.</span>
+</div>
+<div class="modal-step-row">
+<span class="modal-num-badge">4</span>
+<span>Launch Free Fire or FF MAX &amp; enjoy full Aimbot + Moco ESP!</span>
+</div>
+</div>
+<button type="button" class="gateway-master-submit" style="height:48px; min-height:48px; font-size:15px;" onclick="closeModalGuide()">CONFIRM &amp; CLOSE</button>
+</div>
+</div>
+<!-- Update Notes Modal (v1.8) -->
+<div id="modal-updates" class="modal-shade">
+<div class="modal-window" style="max-width: 440px;">
+<div style="font-family:var(--font-cyber); font-size:18px; font-weight:800; color:#fff; display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+<div style="display:flex; align-items:center; gap:8px;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-pink)" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+<span>Durex Modz PATCH NOTES</span>
+</div>
+<span class="tag-pill-glow tag-new" style="margin:0;">v1.8</span>
+</div>
+<p style="font-family:var(--font-mono); font-size:11px; color:var(--text-faint); margin-bottom:12px;">system changelog &amp; combat engine upgrades</p>
+<div class="update-list-container">
+<div class="update-item-card" style="border-color: rgba(255, 19, 91, 0.35);">
+<div class="update-ver-header">
+<span class="update-ver-tag">v1.8 LATEST</span>
+<span style="font-family:var(--font-mono); font-size:10px; color:var(--text-faint);">DEC 2026</span>
+</div>
+<div class="update-ver-title">esp bloodline, skin changer &amp; indonesia node</div>
+<div class="update-ver-body">added live ESP Bloodline enemy tracer, full Skin / Cloth Changer (Head, Face, Mask, T-Shirt, Underwear &amp; Shoes with search + loadout sync), 8 ESP marker styles (Iris, Phantom, Ice Wall, Dreamland), and Indonesia (ID) VIP server.</div>
+</div>
+<div class="update-item-card">
+<div class="update-ver-header">
+<span class="update-ver-tag" style="color:var(--neon-cyan); background:rgba(0,245,212,0.12); border-color:rgba(0,245,212,0.3);">v1.7</span>
+<span style="font-family:var(--font-mono); font-size:10px; color:var(--text-faint);">OCT 2026</span>
+</div>
+<div class="update-ver-title">aim lag is back, next to aimpoint</div>
+<div class="update-ver-body">aim lag is back, sitting under aimpoint. run it with aimpoint or on its own. every feature now carries multi-language support (EN / TH / AR).</div>
+</div>
+<div class="update-item-card">
+<div class="update-ver-header">
+<span class="update-ver-tag" style="color:var(--neon-cyan); background:rgba(0,245,212,0.12); border-color:rgba(0,245,212,0.3);">v1.6</span>
+<span style="font-family:var(--font-mono); font-size:10px; color:var(--text-faint);">OCT 2026</span>
+</div>
+<div class="update-ver-title">aimpoint replaces aim lag</div>
+<div class="update-ver-body">new aimpoint: your aim assist locks onto the neck instead of the chest, so shots that used to hit the body land as headshots. one switch, works on every gun, applies from next match.</div>
+</div>
+</div>
+<button type="button" class="gateway-master-submit" style="height:44px; min-height:44px; font-size:14px;" onclick="closeModalUpdates()">CLOSE UPDATES</button>
+</div>
+</div>
+<!-- Reset Device Confirmation Modal -->
+<div id="modal-reset-device" class="modal-shade">
+<div class="modal-window">
+<div style="font-family:var(--font-cyber); font-size:19px; font-weight:800; color:#fff; display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-pink)" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+<span id="reset-modal-title">RESET DEVICE BINDING?</span>
+</div>
+<p id="reset-modal-body" style="font-size:13px; color:var(--text-sub); line-height:1.5; margin-bottom:16px;">
+This will unlock your access key from this phone. The next phone that connects with this key will be locked to it.
+<br><br>
+<strong style="color:var(--neon-cyan);">Note:</strong> You can only reset your device once every 7 days.
+</p>
+<div style="display:flex; gap:10px;">
+<button type="button" class="gateway-master-submit" style="height:44px; min-height:44px; font-size:13px; background:#1c1c22; color:var(--text-sub); border-color:#2a2a34; flex:1;" onclick="closeResetModal()">CANCEL</button>
+<button type="button" id="confirm-reset-btn" class="gateway-master-submit" style="height:44px; min-height:44px; font-size:13px; background:var(--neon-pink); color:#fff; flex:1.3;" onclick="confirmDeviceReset()">CONFIRM RESET</button>
+</div>
+</div>
+</div>
+<div class="app-container">
+<!-- ========================================================
+SCREEN 0: KEY UNLOCK / AUTH GATEWAY (Random Key Login)
+======================================================== -->
+<div id="screen-unlock" class="gateway-unlock-screen" style="display:none;">
+<div class="top-header" style="width:100%; justify-content:flex-end;">
+<div class="lang-chip" onclick="cycleLanguage()" title="Switch Language (EN / TH / AR)">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+<span class="current-lang-label">EN</span>
+</div>
+</div>
+<div class="gateway-logo-wrap">
+<img src="assets/durex-logo.png" alt="Durex Modz" class="gateway-logo-img">
+</div>
+<h1 class="gateway-title">DURE<span class="brand-glow" style="color: #c084fc; text-shadow: 0 0 20px #a855f7;">X</span> MODZ</h1>
+<p class="gateway-subtitle">no account. no password. enter any random key.</p>
+<form id="unlock-form" class="gateway-form-card" onsubmit="handleUnlock(event)">
+<div class="gateway-input-label">
+<div class="gateway-input-label-left">
+<span class="ph-accent-dot"></span>
+<span>access key</span>
+</div>
+<span class="gateway-random-tag">RANDOM KEY LOGIN</span>
+</div>
+<div class="gateway-input-box">
+<input type="text" id="unlock-key-input" class="gateway-key-field" placeholder="Type any key or tap RANDOM" spellcheck="false" autocomplete="off" autocapitalize="characters">
+<div class="gateway-input-actions">
+<button type="button" class="gateway-paste-btn gateway-random-btn" onclick="fillRandomKey()">random</button>
+<button type="button" class="gateway-paste-btn" onclick="pasteKeyToInput()">paste</button>
+</div>
+</div>
+<button type="submit" id="unlock-btn" class="gateway-master-submit"><span>unlock durex access</span></button>
+<div class="ph-footnotes">
+<span class="fn-seller">any random key works instantly.</span>
+<span class="fn-timer">leave blank to auto-generate a random key.</span>
+</div>
+<div style="margin-top: 14px; text-align: center;">
+<a href="https://discord.gg/vCrPgE6qcn" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 14px; background: rgba(88, 101, 242, 0.12); border: 1px solid rgba(88, 101, 242, 0.35); border-radius: 9px; color: #5865F2; font-size: 12px; font-weight: 700; text-decoration: none; transition: all 0.2s ease; letter-spacing: 0.05em; text-transform: uppercase;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+</svg>
+<span>Official Discord Server</span>
+</a>
+</div>
+</form>
+</div>
+<!-- ========================================================
+SCREEN 1: AUTHENTICATED SUITE (Home, Features, Skin, Manage)
+======================================================== -->
+<div id="screen-dashboard" style="display:none; width:100%;">
+<!-- ==================== TAB 1: HOME ==================== -->
+<div id="tab-home" class="tab-pane">
+<div class="top-header">
+<div class="brand-title-badge">HOM<span class="brand-glow">E</span></div>
+<div class="top-ctrls">
+<button type="button" class="ctrl-btn bell-btn-wrap" onclick="openModalUpdates()" title="Patch Notes">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+<span class="bell-badge-dot"></span>
+</button>
+<div class="lang-chip" onclick="cycleLanguage()" title="Switch Language (EN / TH / AR)" style="cursor:pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+<span class="current-lang-label">EN</span>
+</div>
+</div>
+</div>
+<!-- Status Strip -->
+<div class="status-strip">
+<div class="status-pill-online">
+<span class="pulse-beacon"></span>
+<span>ACTIVE DUREX</span>
+</div>
+<div class="servers-counter-pill" id="servers-count-tag" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); color:#f4f4f5; text-shadow:0 0 10px rgba(255,255,255,0.25);">DUREX MODZ VIP CONNECTED (⚡ BEST LOWEST PING)</div>
+</div>
+<!-- Square Logo + Timer Card -->
+<div class="tachometer-card">
+<div class="black-timer-panel">
+<div class="core-emblem-wrap">
+<img src="assets/durex-logo.png" alt="Durex Modz" class="core-emblem-img">
+</div>
+<div class="hud-countdown" id="countdown-val">--H --M</div>
+<div class="hud-countdown-label">TIME REMAINING</div>
+<div class="black-timer-bar-track">
+<div class="black-timer-bar-fill" id="black-linear-bar"></div>
+</div>
+<svg style="display:none;" viewBox="0 0 100 100"><circle id="gauge-progress" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="60"></circle></svg>
+</div>
+</div>
+<!-- Key Info Card -->
+<div class="cyber-glass-card">
+<div class="key-spec-row">
+<div class="key-badge-box">
+<span class="key-tag-label">KEY</span>
+<span class="key-code-text" id="display-key">DUREX-****</span>
+</div>
+<button type="button" class="btn-copy-chip" onclick="copyCurrentKey()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span>COPY</span>
+</button>
+</div>
+<!-- 3-Column Metadata -->
+<div class="meta-spec-grid">
+<div class="spec-item">
+<span class="spec-label">ACTIVATED</span>
+<span class="spec-val" id="meta-activated">-- --- ----</span>
+</div>
+<div class="spec-item">
+<span class="spec-label">EXPIRES</span>
+<span class="spec-val" id="meta-expires">-- --- ----</span>
+</div>
+<div class="spec-item">
+<span class="spec-label">DEVICE</span>
+<span class="spec-val" id="meta-device">DUREX · Android</span>
+</div>
+</div>
+</div>
+<!-- Import Buttons Section -->
+<div class="hub-import-section" style="margin-top:20px; margin-bottom:24px; display:flex; flex-direction:column; gap:14px;">
+<div style="display:flex; flex-direction:column; gap:10px; width:100%;">
+<div class="v2-region-bar" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(15,23,42,0.75); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:6px 12px;">
+<label for="happy-v2-region" style="color:#bae6fd; font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; white-space:nowrap;">V2 Region</label>
+<select id="happy-v2-region" onchange="try{localStorage.setItem('zerox_v2_region',this.value);}catch(e){}" style="background:#0f172a; color:#e0f2fe; border:1px solid rgba(56,189,248,0.45); border-radius:8px; padding:5px 10px; font-size:12px; font-weight:700; outline:none; cursor:pointer; flex:1; max-width:245px;">
+<option value="all" selected>🌐 All 6 (IND · SG · BD · EU · BR · ID)</option>
+<option value="ind">🇮🇳 India Only</option>
+<option value="sg">🇸🇬 Singapore Only</option>
+<option value="bd">🇧🇩 Bangladesh Only</option>
+<option value="eu">🇪🇺 Europe Only</option>
+<option value="br">🇧🇷 Brazil Only</option>
+<option value="id">🇮🇩 Indonesia Only</option>
+</select>
+</div>
+<button type="button" id="btn-happy-v2" class="cta-master-launch cta-happy-v2" onclick="launchHappyV2()" style="background:linear-gradient(135deg, rgba(6,182,212,0.28) 0%, rgba(59,130,246,0.3) 100%); border:1px solid rgba(56,189,248,0.65); box-shadow:0 0 20px rgba(6,182,212,0.35); width:100%; min-height:58px; border-radius:12px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:0 20px; transition:transform 0.2s, box-shadow 0.2s;">
+<div class="cta-headings" style="text-align:left;">
+<span class="cta-title" style="color:#e0f2fe; text-shadow:0 0 12px rgba(56,189,248,0.8); display:flex; align-items:center; gap:8px; font-family:var(--font-cyber); font-weight:800; font-size:15px; letter-spacing:0.5px;">
+<span>Add To Happy V2</span>
+</span>
+<span class="cta-caption" style="color:#bae6fd; font-size:11px; display:block; margin-top:2px;">Fast Direct Import • VIP Gaming V2 • iOS &amp; Android</span>
+</div>
+<div class="cta-action-icon" style="color:#38bdf8;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+</div>
+</button>
+</div>
+<button type="button" id="btn-v2box" class="cta-master-launch cta-v2box-rage" onclick="launchV2Box()" style="background:linear-gradient(135deg, rgba(6,182,212,0.28) 0%, rgba(59,130,246,0.3) 100%); border:1px solid rgba(56,189,248,0.65); box-shadow:0 0 20px rgba(6,182,212,0.35); width:100%; min-height:58px; border-radius:12px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:0 20px; transition:transform 0.2s, box-shadow 0.2s;">
+<div class="cta-headings" style="text-align:left;">
+<span class="cta-title" style="color:#e0f2fe; text-shadow:0 0 12px rgba(56,189,248,0.8); display:flex; align-items:center; gap:8px; font-family:var(--font-cyber); font-weight:800; font-size:15px; letter-spacing:0.5px;">
+<span>Add To V2box</span>
+</span>
+<span class="cta-caption" style="color:#bae6fd; font-size:11px; display:block; margin-top:2px;">Fast Direct Import • Android &amp; iOS (V2Box)</span>
+</div>
+<div class="cta-action-icon" style="color:#38bdf8;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+</div>
+</button>
+<button type="button" id="btn-potatso" class="cta-master-launch cta-potatso-rage" onclick="launchPotatso()" style="background:linear-gradient(135deg, rgba(239,68,68,0.25) 0%, rgba(220,38,38,0.3) 100%); border:1px solid rgba(248,113,113,0.65); box-shadow:0 0 20px rgba(239,68,68,0.35); width:100%; min-height:58px; border-radius:12px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:0 20px; transition:transform 0.2s, box-shadow 0.2s;">
+<div class="cta-headings" style="text-align:left;">
+<span class="cta-title" style="color:#fee2e2; text-shadow:0 0 12px rgba(248,113,113,0.8); display:flex; align-items:center; gap:8px; font-family:var(--font-cyber); font-weight:800; font-size:15px; letter-spacing:0.5px;">
+<span>Add To Potatso</span>
+</span>
+<span class="cta-caption" style="color:#fca5a5; font-size:11px; display:block; margin-top:2px;">Fast Direct iOS Proxy Import • Potatso / Potatso Lite</span>
+</div>
+<div class="cta-action-icon" style="color:#f87171;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+</div>
+</button>
+<button type="button" id="btn-apk" class="cta-master-launch cta-apk-rage" onclick="launchApk()" style="background:linear-gradient(135deg, rgba(234,179,8,0.22) 0%, rgba(249,115,22,0.3) 100%); border:1px solid rgba(234,179,8,0.6); box-shadow:0 0 20px rgba(234,179,8,0.25); width:100%; min-height:58px; border-radius:12px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:0 20px;">
+<div class="cta-headings" style="text-align:left;">
+<span class="cta-title" style="color:#fef9c3; text-shadow:0 0 10px rgba(234,179,8,0.7); display:flex; align-items:center; gap:8px; font-family:var(--font-cyber); font-weight:800; font-size:15px; letter-spacing:0.5px;">
+<span>Add To DUREX Apk</span>
+</span>
+<span class="cta-caption" style="color:#fef08a; font-size:11px; display:block; margin-top:2px;">Direct Android APK Import</span>
+</div>
+<div class="cta-action-icon" style="color:#eab308;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+</div>
+</button>
+</div>
+</div>
+<!-- ==================== TAB 2: FEATURES ==================== -->
+<div id="tab-features" class="tab-pane" style="display:none;">
+<div class="top-header">
+<div class="brand-title-badge">FEATURE<span class="brand-glow">S</span></div>
+<div class="top-ctrls">
+<div class="lang-chip" onclick="cycleLanguage()" title="Switch Language (EN / TH / AR)" style="cursor:pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+<span class="current-lang-label">EN</span>
+</div>
+</div>
+</div>
+<div class="features-subbar">
+<span class="notice-txt">changes apply from your next match</span>
+<span id="features-counter" class="mods-counter-badge">3/4 ACTIVE</span>
+</div>
+<!-- Mod 01: ESP MOCO / MARKER -->
+<div class="mod-card">
+<div class="mod-card-top">
+<div class="mod-title-group">
+<span class="mod-num">01</span>
+<span>ESP MOCO / LOCATOR</span>
+</div>
+<label class="cyber-switch">
+<input type="checkbox" id="feat-marker" checked onchange="handleFeatureToggle()">
+<span class="cyber-slider"></span>
+</label>
+</div>
+<p class="mod-desc">marks every enemy on your screen with real-time locator tags. <span style="display:block; margin-top:4px; font-size:11px; color:#ff6b6b; font-weight:600;">(Turn OFF if experiencing screen glitches)</span></p>
+<div style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--neon-cyan); letter-spacing:1.5px; margin:14px 0 8px; text-transform:uppercase;">
+ESP MARKER COLOR &amp; STYLE
+</div>
+<div class="style-grid">
+<button type="button" class="hud-pill active" data-color="#00ff66" data-val="1" onclick="selectMarkStyle(this)">🟢 MOCO (GREEN)</button>
+<button type="button" class="hud-pill" data-color="#ff3366" data-val="3" onclick="selectMarkStyle(this)">🔴 SHIROU (RED)</button>
+<button type="button" class="hud-pill" data-color="#ffd600" data-val="2" onclick="selectMarkStyle(this)">🟡 CLU (YELLOW)</button>
+<button type="button" class="hud-pill" data-color="#00e5ff" data-val="5" onclick="selectMarkStyle(this)">👁️ IRIS (CYAN)</button>
+<button type="button" class="hud-pill" data-color="#ec4899" data-val="7" onclick="selectMarkStyle(this)">🟣 DREKI (PINK)</button>
+<button type="button" class="hud-pill" data-color="#a855f7" data-val="9" onclick="selectMarkStyle(this)">👻 PHANTOM</button>
+<button type="button" class="hud-pill" data-color="#38bdf8" data-val="11" onclick="selectMarkStyle(this)">❄️ ICE WALL</button>
+<button type="button" class="hud-pill" data-color="#fbbf24" data-val="14" onclick="selectMarkStyle(this)">🌙 DREAMLAND</button>
+</div>
+</div>
+<!-- Mod 02: AIMPOINT / HEADSHOT ELEVATION -->
+<div class="mod-card">
+<div class="mod-card-top">
+<div class="mod-title-group">
+<span class="mod-num">02</span>
+<span>AIMPOINT</span>
+<span class="tag-pill-glow tag-new">NEW</span>
+</div>
+<label class="cyber-switch">
+<input type="checkbox" id="feat-aimpoint" checked onchange="handleFeatureToggle()">
+<span class="cyber-slider"></span>
+</label>
+</div>
+<p class="mod-desc">moves your aim from the chest to the neck/head, so body shots land as headshots.</p>
+<!-- Dummy Man Hit-Zone Target Calibration -->
+<div class="dummy-target-container">
+<div class="dummy-target-header">
+<span class="dummy-target-title">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+TARGET ELEVATION PREVIEW
+</span>
+<span id="dummy-lock-status" class="dummy-status-badge">95% EXTREME HEADLOCK</span>
+</div>
+<div class="dummy-viewport">
+<div id="dummy-esp-tag" class="dummy-esp-badge active">
+<span class="esp-sonar-ring"></span>
+<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+<polygon points="12,2 22,20 12,16 2,20"/>
+</svg>
+<span id="dummy-esp-text">MOCO ESP ACTIVE</span>
+</div>
+<div class="dummy-canvas-wrap">
+<svg class="dummy-svg" viewBox="0 0 210 218">
+<defs>
+<filter id="neonGlow" x="-35%" y="-35%" width="170%" height="170%">
+<feGaussianBlur stdDeviation="2.6" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+</defs>
+<!-- Outer ESP Framing Brackets around Target -->
+<g stroke="rgba(255,255,255,0.22)" stroke-width="1.2" fill="none">
+<path d="M86 16 L76 16 L76 28"/>
+<path d="M168 16 L178 16 L178 28"/>
+<path d="M76 196 L76 208 L86 208"/>
+<path d="M178 196 L178 208 L168 208"/>
+</g>
+<!-- Elevation Calibration Grid Lines -->
+<line x1="8" y1="34" x2="196" y2="34" stroke="rgba(244,63,94,0.22)" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="8" y1="54" x2="196" y2="54" stroke="rgba(0,255,200,0.16)" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="8" y1="75" x2="196" y2="75" stroke="rgba(0,229,255,0.14)" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="8" y1="98" x2="196" y2="98" stroke="rgba(255,214,0,0.12)" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="8" y1="124" x2="196" y2="124" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 3"/>
+<!-- Tactical Labels -->
+<text x="8" y="37" fill="#ff2a5f" font-size="8" font-family="monospace" font-weight="800">100% HEAD</text>
+<text x="8" y="57" fill="#00ffc8" font-size="8" font-family="monospace" font-weight="800">95% NECK</text>
+<text x="8" y="78" fill="#38bdf8" font-size="8" font-family="monospace" font-weight="800">90% CHEST</text>
+<text x="8" y="101" fill="#fbbf24" font-size="8" font-family="monospace" font-weight="800">75% MID</text>
+<text x="8" y="127" fill="#a1a1aa" font-size="8" font-family="monospace" font-weight="800">50% BODY</text>
+<!-- Armored Limbs & Gear Silhouette -->
+<path class="dummy-limbs" d="M104 60 L88 66 L81 96 L83 124 L90 124 L92 98 L98 76 Z"/>
+<path class="dummy-limbs" d="M150 60 L166 66 L173 96 L171 124 L164 124 L162 98 L156 76 Z"/>
+<path class="dummy-limbs" d="M111 134 L123 134 L122 170 L119 204 L106 204 L110 170 Z"/>
+<path class="dummy-limbs" d="M131 134 L143 134 L144 170 L148 204 L135 204 L132 170 Z"/>
+<!-- Interactive Target Hit Zones -->
+<g id="zone-head" class="hit-zone" onclick="setAimPct(100)" style="cursor:pointer;">
+<path d="M115 29 C115 18, 139 18, 139 29 L138 41 C136 46, 118 46, 116 41 Z"/>
+<path d="M118 31 L136 31 L134 36 L120 36 Z" fill="rgba(255,255,255,0.18)" stroke="none"/>
+</g>
+<rect id="zone-neck" class="hit-zone" x="120" y="47" width="14" height="12" rx="3" onclick="setAimPct(95)"/>
+<path id="zone-chest" class="hit-zone" d="M104 60 L150 60 L145 85 L109 85 Z" onclick="setAimPct(90)"/>
+<path id="zone-mid" class="hit-zone" d="M109 86 L145 86 L142 109 L112 109 Z" onclick="setAimPct(75)"/>
+<path id="zone-body" class="hit-zone" d="M112 110 L142 110 L145 133 L109 133 Z" onclick="setAimPct(50)"/>
+<line x1="127" y1="49" x2="127" y2="130" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 2" pointer-events="none"/>
+<line id="laser-line" x1="8" y1="54" x2="196" y2="54" stroke="#00ffc8" stroke-width="1.6" stroke-dasharray="4 2" filter="url(#neonGlow)"/>
+<g id="aim-crosshair" transform="translate(127, 54)" filter="url(#neonGlow)">
+<circle class="reticle-spin-ring" cx="0" cy="0" r="14" fill="none" stroke="#00ffc8" stroke-width="1.6" stroke-dasharray="8 5"/>
+<circle cx="0" cy="0" r="3.4" fill="#00ffc8"/>
+<circle cx="0" cy="0" r="7.5" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="-20" y1="0" x2="-9" y2="0" stroke="#00ffc8" stroke-width="1.6"/>
+<line x1="9" y1="0" x2="20" y2="0" stroke="#00ffc8" stroke-width="1.6"/>
+<line x1="0" y1="-20" x2="0" y2="-9" stroke="#00ffc8" stroke-width="1.6"/>
+<line x1="0" y1="9" x2="0" y2="20" stroke="#00ffc8" stroke-width="1.6"/>
+</g>
+</svg>
+</div>
+<div class="dummy-hud-telemetry">
+<div class="dummy-tele-cell">
+<span class="dummy-tele-k">LOCK ZONE</span>
+<span class="dummy-tele-v" id="dummy-tele-zone" style="color:#00ffc8;">NECK</span>
+</div>
+<div class="dummy-tele-cell">
+<span class="dummy-tele-k">SNAP SPEED</span>
+<span class="dummy-tele-v">0.4ms</span>
+</div>
+<div class="dummy-tele-cell">
+<span class="dummy-tele-k">STATUS</span>
+<span class="dummy-tele-v" id="dummy-tele-armed" style="color:#f43f5e;">ARMED</span>
+</div>
+</div>
+</div>
+</div>
+<div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 8px;">
+<span style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--neon-cyan); letter-spacing:1.5px; text-transform:uppercase;">HEADSHOT AIMLOCK RATE</span>
+<span id="aim-pct-badge" style="background:rgba(0,255,200,0.15); border:1px solid var(--neon-cyan); color:var(--neon-cyan); font-family:var(--font-mono); font-size:11px; font-weight:800; padding:3px 8px; border-radius:4px;">95% EXTREME</span>
+</div>
+<div style="margin:10px 0 12px;">
+<input type="range" id="aim-pct-slider" min="40" max="100" step="1" value="95" oninput="handleAimSlider(this.value)" style="width:100%; accent-color:var(--neon-cyan); cursor:pointer;">
+</div>
+<div class="style-grid" id="aim-presets-grid" style="grid-template-columns: repeat(5, 1fr); gap: 6px;">
+<button type="button" class="hud-pill aim-rate-pill" onclick="setAimPct(50)">50%<span class="pill-sub">BODY</span></button>
+<button type="button" class="hud-pill aim-rate-pill" onclick="setAimPct(75)">75%<span class="pill-sub">MID</span></button>
+<button type="button" class="hud-pill aim-rate-pill" onclick="setAimPct(90)">90%<span class="pill-sub">CHEST</span></button>
+<button type="button" class="hud-pill aim-rate-pill active" onclick="setAimPct(95)">95%<span class="pill-sub">NECK</span></button>
+<button type="button" class="hud-pill aim-rate-pill" onclick="setAimPct(100)">100%<span class="pill-sub">HEAD</span></button>
+</div>
+</div>
+<!-- Mod 03: ESP BLOODLINE -->
+<div class="mod-card">
+<div class="mod-card-top">
+<div class="mod-title-group">
+<span class="mod-num">03</span>
+<span id="label-feat-bloodline">ESP BLOODLINE</span>
+<span class="tag-pill-glow tag-new">NEW</span>
+</div>
+<label class="cyber-switch">
+<input type="checkbox" id="feat-bloodline" onchange="handleFeatureToggle()">
+<span class="cyber-slider"></span>
+</label>
+</div>
+<p class="mod-desc" id="desc-feat-bloodline">draws a line from you to every enemy, so you always see where they are.</p>
+</div>
+<!-- Mod 04: AIM LAG -->
+<div class="mod-card">
+<div class="mod-card-top">
+<div class="mod-title-group">
+<span class="mod-num">04</span>
+<span>AIM LAG</span>
+</div>
+<label class="cyber-switch">
+<input type="checkbox" id="feat-aimlag" checked onchange="handleFeatureToggle()">
+<span class="cyber-slider"></span>
+</label>
+</div>
+<p class="mod-desc">freezes the enemy for a moment while you fire or scope, so they're easier to hit.</p>
+<div style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--text-faint); letter-spacing:1.5px; margin:14px 0 6px; text-transform:uppercase;">
+FREEZE TRIGGER MODES
+</div>
+<div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-top:1px solid rgba(255,255,255,0.04);">
+<span style="font-size:13px; font-weight:600; color:var(--text-sub);">when firing</span>
+<label class="cyber-switch">
+<input type="checkbox" id="sub-firing" checked onchange="handleSubFeature()">
+<span class="cyber-slider"></span>
+</label>
+</div>
+<div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-top:1px solid rgba(255,255,255,0.04);">
+<span style="font-size:13px; font-weight:600; color:var(--text-sub);">when scoping</span>
+<label class="cyber-switch">
+<input type="checkbox" id="sub-scoping" checked onchange="handleSubFeature()">
+<span class="cyber-slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- ==================== TAB 3: SKIN CHANGER ==================== -->
+<div id="tab-skin" class="tab-pane" style="display:none;">
+<div class="top-header">
+<div class="brand-title-badge">SKIN <span class="brand-glow">CHANGER</span></div>
+<div class="top-ctrls">
+<div class="lang-chip" onclick="cycleLanguage()" title="Switch Language (EN / TH / AR)" style="cursor:pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+<span class="current-lang-label">EN</span>
+</div>
+</div>
+</div>
+<div class="mod-card">
+<div class="mod-card-top">
+<div class="mod-title-group">
+<span class="mod-num">SKIN</span>
+<span id="label-feat-skin">CLOTH CHANGER</span>
+<span class="tag-pill-glow tag-new">NEW</span>
+</div>
+<label class="cyber-switch">
+<input type="checkbox" id="feat-skinchanger" onchange="toggleSkinChanger(this.checked)">
+<span class="cyber-slider"></span>
+</label>
+</div>
+<p class="mod-desc" id="desc-feat-skin">turn off to play with your own outfit. pick any head, face, mask, shirt, pants or shoes and save loadout.</p>
+<div class="skin-slots-grid" id="skin-slots-grid">
+<button type="button" class="skin-slot-card" id="slot-btn-head" onclick="openSkinPicker('head')" disabled>
+<div class="skin-slot-thumb" id="slot-thumb-head">🎩</div>
+<div class="skin-slot-meta">
+<div class="skin-slot-label">HEAD</div>
+<div class="skin-slot-name" id="slot-name-head">Empty</div>
+<div class="skin-slot-id" id="slot-id-head">ID: 0</div>
+</div>
+</button>
+<button type="button" class="skin-slot-card" id="slot-btn-face" onclick="openSkinPicker('face')" disabled>
+<div class="skin-slot-thumb" id="slot-thumb-face">😎</div>
+<div class="skin-slot-meta">
+<div class="skin-slot-label">FACE</div>
+<div class="skin-slot-name" id="slot-name-face">Empty</div>
+<div class="skin-slot-id" id="slot-id-face">ID: 0</div>
+</div>
+</button>
+<button type="button" class="skin-slot-card" id="slot-btn-mask" onclick="openSkinPicker('mask')" disabled>
+<div class="skin-slot-thumb" id="slot-thumb-mask">🎭</div>
+<div class="skin-slot-meta">
+<div class="skin-slot-label">MASK</div>
+<div class="skin-slot-name" id="slot-name-mask">Empty</div>
+<div class="skin-slot-id" id="slot-id-mask">ID: 0</div>
+</div>
+</button>
+<button type="button" class="skin-slot-card" id="slot-btn-tshirt" onclick="openSkinPicker('tshirt')" disabled>
+<div class="skin-slot-thumb" id="slot-thumb-tshirt">👕</div>
+<div class="skin-slot-meta">
+<div class="skin-slot-label">T-SHIRT</div>
+<div class="skin-slot-name" id="slot-name-tshirt">Empty</div>
+<div class="skin-slot-id" id="slot-id-tshirt">ID: 0</div>
+</div>
+</button>
+<button type="button" class="skin-slot-card" id="slot-btn-underwear" onclick="openSkinPicker('underwear')" disabled>
+<div class="skin-slot-thumb" id="slot-thumb-underwear">👖</div>
+<div class="skin-slot-meta">
+<div class="skin-slot-label">UNDERWEAR</div>
+<div class="skin-slot-name" id="slot-name-underwear">Empty</div>
+<div class="skin-slot-id" id="slot-id-underwear">ID: 0</div>
+</div>
+</button>
+<button type="button" class="skin-slot-card" id="slot-btn-shoes" onclick="openSkinPicker('shoes')" disabled>
+<div class="skin-slot-thumb" id="slot-thumb-shoes">👟</div>
+<div class="skin-slot-meta">
+<div class="skin-slot-label">SHOES</div>
+<div class="skin-slot-name" id="slot-name-shoes">Empty</div>
+<div class="skin-slot-id" id="slot-id-shoes">ID: 0</div>
+</div>
+</button>
+</div>
+<div style="display:flex; gap:10px; margin-top:16px;">
+<button type="button" class="gateway-master-submit" style="margin-top:0; min-height:46px; font-size:13px; background:#18181f; color:#a1a1aa; border:1px solid rgba(255,255,255,0.1); flex:0.8;" onclick="resetSkinLoadout()">RESET</button>
+<button type="button" id="btn-save-loadout" class="gateway-master-submit" style="margin-top:0; min-height:46px; font-size:14px; flex:1.5;" onclick="saveSkinLoadout()">SAVE LOADOUT</button>
+</div>
+</div>
+</div>
+<!-- Skin Picker Modal -->
+<div id="modal-skin-picker" class="modal-shade">
+<div class="modal-window" style="max-width:430px; padding:18px;">
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+<div style="font-family:var(--font-cyber); font-size:16px; font-weight:800; color:#fff;">
+CHOOSE <span id="skin-picker-slot-title" style="color:var(--neon-cyan);">HEAD</span>
+</div>
+<span id="skin-picker-count" style="font-family:var(--font-mono); font-size:11px; color:var(--text-faint);">0 items</span>
+</div>
+<div style="display:flex; gap:8px; margin-bottom:6px;">
+<input type="text" id="skin-picker-search" placeholder="Search by name or ID..." oninput="filterSkinPicker()" style="flex:1; background:#121218; border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:9px 12px; color:#fff; font-size:13px; outline:none;">
+<button type="button" class="hud-pill" style="padding:0 12px; white-space:nowrap;" onclick="selectSkinItem(0)">EMPTY</button>
+</div>
+<div id="skin-picker-grid" class="skin-picker-grid"></div>
+<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px;">
+<button type="button" id="skin-page-prev" class="hud-pill" style="padding:8px 14px;" onclick="changeSkinPage(-1)">PREV</button>
+<span id="skin-page-info" style="font-family:var(--font-mono); font-size:11px; color:var(--text-sub);">1 / 1</span>
+<button type="button" id="skin-page-next" class="hud-pill" style="padding:8px 14px;" onclick="changeSkinPage(1)">NEXT</button>
+<button type="button" class="hud-pill" style="padding:8px 14px; background:rgba(244,63,94,0.2); color:#fda4af;" onclick="closeSkinPicker()">CLOSE</button>
+</div>
+</div>
+</div>
+<!-- ==================== TAB 4: MANAGE ==================== -->
+<div id="tab-manage" class="tab-pane" style="display:none;">
+<div class="top-header">
+<div class="brand-title-badge">MANAG<span class="brand-glow">E</span></div>
+<div class="top-ctrls">
+<div class="lang-chip" onclick="cycleLanguage()" title="Switch Language (EN / TH / AR)" style="cursor:pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+<span class="current-lang-label">EN</span>
+</div>
+</div>
+</div>
+<div style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--text-faint); letter-spacing:1.5px; margin:16px 4px 10px; text-transform:uppercase;">
+<span id="label-this-device">DEVICE BINDING</span>
+</div>
+<div class="device-box">
+<div class="device-box-top">
+<div style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--neon-cyan); letter-spacing:1px; text-transform:uppercase;">
+THIS DEVICE
+</div>
+<span id="device-bind-status" class="device-status-badge badge-locked">LOCKED TO THIS KEY</span>
+</div>
+<div class="device-info-name">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+<span id="manage-device-model">Apple iPhone · iOS 17.5</span>
+</div>
+<div class="device-info-hwid">
+HWID: <span id="manage-device-hwid">dev-loading-identifier</span>
+</div>
+<button type="button" id="btn-trigger-reset" class="btn-reset-device" onclick="openResetModal()">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+<span id="btn-reset-text">RESET DEVICE</span>
+</button>
+</div>
+<div style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--text-faint); letter-spacing:1.5px; margin:16px 4px 12px; text-transform:uppercase;">
+COMMUNITY &amp; APPS
+</div>
+<a href="https://discord.gg/vCrPgE6qcn" target="_blank" rel="noopener" class="action-link-card">
+<div class="card-text-block">
+<div class="card-header-line">
+<span style="color:#5865F2;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px; margin-right:4px;"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+</span>
+<span>OFFICIAL DISCORD</span>
+</div>
+<span class="card-sub-url">join for updates &bull; discord.gg/vCrPgE6qcn</span>
+</div>
+<span class="arrow-glyph">&rarr;</span>
+</a>
+<a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener" class="action-link-card">
+<div class="card-text-block">
+<div class="card-header-line">
+<span style="color:var(--neon-pink);">01</span>
+<span>HAPPY FOR IOS</span>
+</div>
+<span class="card-sub-url">apps.apple.com &bull; Official App Store</span>
+</div>
+<span class="arrow-glyph">&rarr;</span>
+</a>
+<div class="action-link-card" onclick="openModalGuide()">
+<div class="card-text-block">
+<div class="card-header-line">
+<span style="color:var(--neon-pink);">02</span>
+<span>GETTING STARTED</span>
+</div>
+<span class="card-sub-url">setup instructions</span>
+</div>
+<span class="arrow-glyph">&rarr;</span>
+</div>
+<div class="action-link-card danger-card" onclick="handleLogout()">
+<div class="card-text-block">
+<div class="card-header-line">
+<span style="color:#f43f5e;">03</span>
+<span>LOGOUT / SWITCH KEY</span>
+</div>
+<span class="card-sub-url" style="color:#f43f5e;">exit session &amp; enter another key</span>
+</div>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+</div>
+</div>
+<!-- ==================== FIXED FLOATING DOCK ==================== -->
+<nav class="dock-nav">
+<button type="button" class="dock-item active" id="nav-btn-home" onclick="switchTab('home')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+<span>HOME</span>
+<span class="dock-active-glow"></span>
+</button>
+<button type="button" class="dock-item" id="nav-btn-features" onclick="switchTab('features')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+<span>FEATURES</span>
+<span class="dock-active-glow"></span>
+</button>
+<button type="button" class="dock-item" id="nav-btn-skin" onclick="switchTab('skin')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>
+<span>SKIN</span>
+<span class="dock-active-glow"></span>
+</button>
+<button type="button" class="dock-item" id="nav-btn-manage" onclick="switchTab('manage')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+<span>MANAGE</span>
+<span class="dock-active-glow"></span>
+</button>
+</nav>
+</div>
+</div>
+<script>
+window.IS_HAPPY_LOCKED = false;
+const BRAND_NAME = "Durex Modz";
+const BRAND_SHORT = "DUREX";
+const BRAND_UPPER = "Durex Modz";
+const BRAND_VIP_CONNECTED = "DUREX MODZ VIP CONNECTED (\u26a1 BEST LOWEST PING)";
+const BRAND_DEVICE_DEFAULT = "DUREX \u00b7 Android";
+const STORAGE_KEY = "durex_session_v1";
+const FEATURES_STORAGE_KEY = "durex_local_features_v1";
+const APK_PACKAGE = "com.durex.modz";
+let clientBestServer = 'ind';
+let currentSession = null;
+let timerInterval = null;
+
+function generateRandomKey() {
+const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const seg = (len) => Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+return `DUREX-${seg(4)}-${seg(4)}-${seg(4)}`;
+}
+
+function generateRandomToken() {
+const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+return 'tok-' + Array.from({ length: 24 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+}
+
+function fillRandomKey() {
+const keyInput = document.getElementById('unlock-key-input');
+const rk = generateRandomKey();
+if (keyInput) keyInput.value = rk;
+showToast(`Generated key: ${rk}`);
+}
+
+function getDeviceId() {
+let devId = localStorage.getItem('rezx_device_id') || localStorage.getItem('zerox_device_id');
+if (!devId) {
+devId = 'dev-' + Math.random().toString(36).substring(2, 10) + '-' + Date.now().toString(36);
+localStorage.setItem('rezx_device_id', devId);
+localStorage.setItem('zerox_device_id', devId);
+}
+return devId;
+}
+
+function showToast(msg) {
+const toast = document.getElementById('toast');
+const toastText = document.getElementById('toast-text');
+toastText.textContent = msg;
+toast.classList.add('show');
+if (navigator.vibrate) navigator.vibrate(15);
+setTimeout(() => {
+toast.classList.remove('show');
+}, 2800);
+}
+
+async function pasteKeyToInput() {
+try {
+const text = await navigator.clipboard.readText();
+if (text) {
+document.getElementById('unlock-key-input').value = text.trim();
+showToast('Key pasted from clipboard!');
+}
+} catch (e) {
+showToast('Please paste manually');
+}
+}
+
+async function handleUnlock(e) {
+e.preventDefault();
+const keyInput = document.getElementById('unlock-key-input');
+const btn = document.getElementById('unlock-btn');
+let key = (keyInput.value || '').trim().toUpperCase();
+if (!key) {
+key = generateRandomKey();
+keyInput.value = key;
+}
+
+btn.disabled = true;
+btn.textContent = 'CONNECTING TO MATRIX…';
+
+await new Promise(r => setTimeout(r, 350));
+
+const devInfo = getDeviceDetails();
+const nowSec = Math.floor(Date.now() / 1000);
+const expiresTimestamp = nowSec + (30 * 86400);
+const token = generateRandomToken();
+
+currentSession = {
+key: key,
+expires_at: new Date(expiresTimestamp * 1000).toISOString(),
+expires_timestamp: expiresTimestamp,
+token: token,
+encrypted_link: `${window.location.origin}/sub?key=${encodeURIComponent(key)}&token=${encodeURIComponent(token)}`,
+happ_rage_crypt5: '',
+happ_legit_crypt5: '',
+happ_v2_crypt5: '',
+nodes_count: 6,
+bound_device: { device_name: devInfo.full },
+can_reset: true,
+reset_cooldown_left: 0,
+activated_date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+};
+
+localStorage.setItem(STORAGE_KEY, JSON.stringify(currentSession));
+localStorage.setItem('zerox_session_v4', JSON.stringify(currentSession));
+localStorage.setItem('rezx_session_v4', JSON.stringify(currentSession));
+
+btn.disabled = false;
+btn.textContent = `UNLOCK ${BRAND_UPPER} ACCESS`;
+showToast(`${BRAND_NAME} Unlocked (${key})!`);
+renderDashboard();
+}
+
+function renderDashboard() {
+document.getElementById('screen-unlock').style.display = 'none';
+document.getElementById('screen-dashboard').style.display = 'block';
+const s = currentSession;
+if (!s) return;
+document.getElementById('display-key').textContent = s.key;
+document.getElementById('meta-activated').textContent = s.activated_date || '05 Dec 2026';
+if (s.expires_timestamp) {
+const expDate = new Date(s.expires_timestamp * 1000);
+document.getElementById('meta-expires').textContent = expDate.toISOString().replace('T', ' ').substring(0, 19);
+} else {
+document.getElementById('meta-expires').textContent = 'LIFETIME ' + BRAND_UPPER;
+}
+const countTag = document.getElementById('servers-count-tag');
+if (countTag) countTag.textContent = BRAND_VIP_CONNECTED;
+const devTag = document.getElementById('meta-device');
+if (devTag) devTag.textContent = (s.bound_device && s.bound_device.device_name) ? s.bound_device.device_name : BRAND_DEVICE_DEFAULT;
+switchTab('home');
+updateDeviceCard();
+applyLanguage(currentLang);
+startCountdown();
+}
+
+function startCountdown() {
+if (timerInterval) clearInterval(timerInterval);
+const countdownVal = document.getElementById('countdown-val');
+const gaugeBar = document.getElementById('gauge-progress');
+const linearBar = document.getElementById('black-linear-bar');
+const totalCircumference = 264;
+function updateTimer() {
+if (!currentSession || !currentSession.expires_timestamp) {
+if (countdownVal) countdownVal.textContent = 'LIFETIME';
+if (gaugeBar) gaugeBar.style.strokeDashoffset = '0';
+if (linearBar) linearBar.style.width = '100%';
+return;
+}
+const now = Math.floor(Date.now() / 1000);
+const diff = currentSession.expires_timestamp - now;
+if (diff <= 0) {
+if (countdownVal) countdownVal.textContent = 'EXPIRED';
+if (gaugeBar) gaugeBar.style.strokeDashoffset = totalCircumference.toString();
+if (linearBar) linearBar.style.width = '0%';
+return;
+}
+const days = Math.floor(diff / 86400);
+const hours = Math.floor((diff % 86400) / 3600);
+const minutes = Math.floor((diff % 3600) / 60);
+const seconds = diff % 60;
+if (countdownVal) {
+if (days > 0) {
+countdownVal.textContent = `${days}D ${hours}H`;
+} else {
+countdownVal.textContent = `${hours}H ${minutes}M ${seconds}S`;
+}
+}
+const progressPercent = Math.min(Math.max(diff / (30 * 86400), 0.05), 1);
+const offset = totalCircumference * (1 - progressPercent);
+if (gaugeBar) gaugeBar.style.strokeDashoffset = offset.toString();
+if (linearBar) linearBar.style.width = `${Math.round(progressPercent * 100)}%`;
+}
+updateTimer();
+timerInterval = setInterval(updateTimer, 1000);
+}
+
+function copyCurrentKey() {
+if (currentSession && currentSession.key) {
+navigator.clipboard.writeText(currentSession.key).then(() => {
+showToast('Key copied to clipboard!');
+}).catch(() => {
+showToast(currentSession.key);
+});
+}
+}
+
+function getActiveToken() {
+if (currentSession && currentSession.token) return currentSession.token;
+return '';
+}
+
+async function launchV2Box() {
+if (!currentSession || !currentSession.key) {
+showToast('Please unlock with a key first');
+return;
+}
+const token = getActiveToken();
+const subUrl = `${window.location.origin}/sub_v2?token=${encodeURIComponent(token)}&key=${encodeURIComponent(currentSession.key)}`;
+try {
+await navigator.clipboard.writeText(subUrl);
+} catch (e) {}
+showToast(`V2Box subscription copied for ${BRAND_NAME}!`);
+}
+
+async function launchPotatso() {
+if (!currentSession || !currentSession.key) {
+showToast('Please unlock with a key first');
+return;
+}
+const host = window.location.hostname || 'localhost';
+const proxyUri = `socks5://durex:${encodeURIComponent(currentSession.key)}@${host}:20870#${encodeURIComponent(BRAND_NAME + ' Gaming')}`;
+try {
+await navigator.clipboard.writeText(proxyUri);
+} catch (e) {}
+showToast(`Potatso proxy copied for ${BRAND_NAME}!`);
+}
+
+async function launchHappyV2() {
+if (!currentSession || !currentSession.key) {
+showToast('Please unlock with a key first');
+return;
+}
+const regionEl = document.getElementById('happy-v2-region');
+const server = regionEl ? (regionEl.value || 'all') : 'all';
+const subUrl = `happ://add/${window.location.origin}/sub_v2?key=${encodeURIComponent(currentSession.key)}&server=${encodeURIComponent(server)}`;
+try {
+await navigator.clipboard.writeText(subUrl);
+} catch (e) {}
+showToast(`Happy V2 (${server.toUpperCase()}) link copied!`);
+}
+
+function launchApk() {
+if (!currentSession || !currentSession.key) {
+showToast('Please unlock with a key first');
+return;
+}
+const subUrl = `hiddify://import/${window.location.origin}/sub_rage?token=${encodeURIComponent(getActiveToken())}#${BRAND_NAME}`;
+try {
+navigator.clipboard.writeText(subUrl);
+} catch (e) {}
+showToast(`DUREX Apk import link copied!`);
+}
+
+window.launchHappy = launchHappyV2;
+window.launchHappyV2 = launchHappyV2;
+window.launchApk = launchApk;
+window.launchPotatso = launchPotatso;
+
+function switchTab(tabName) {
+if (navigator.vibrate) navigator.vibrate(10);
+const tabs = ['home', 'features', 'skin', 'manage'];
+tabs.forEach(t => {
+const el = document.getElementById(`tab-${t}`);
+const btn = document.getElementById(`nav-btn-${t}`);
+if (el) {
+const isActive = (t === tabName);
+el.style.display = isActive ? 'block' : 'none';
+el.classList.toggle('active', isActive);
+}
+if (btn) btn.classList.toggle('active', t === tabName);
+});
+if (tabName === 'features' || tabName === 'skin') {
+loadRemoteFeatures();
+}
+if (tabName === 'skin') {
+loadSkinCatalog();
+}
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const I18N = {
+en: {
+f_bloodline: 'ESP BLOODLINE',
+d_bloodline: 'draws a line from you to every enemy, so you always see where they are.',
+f_skin: 'CLOTH CHANGER',
+d_skin: 'turn off to play with your own outfit. pick any head, face, mask, shirt, pants or shoes and save loadout.',
+this_device: 'DEVICE BINDING',
+reset_device: 'RESET DEVICE',
+toast_synced: 'Match settings synchronized',
+},
+th: {
+f_bloodline: 'ESP เส้นสายเลือด (Bloodline)',
+d_bloodline: 'ลากเส้นจากตัวคุณไปยังศัตรูทุกคน เพื่อให้คุณเห็นตำแหน่งของพวกเขาเสมอ',
+f_skin: 'เปลี่ยนชุด (Cloth Changer)',
+d_skin: 'ปิดเพื่อเล่นด้วยชุดของคุณเอง เลือกหัว หน้า หน้ากาก เสื้อ กางเกง และรองเท้าแล้วบันทึก',
+this_device: 'การผูกอุปกรณ์',
+reset_device: 'รีเซ็ตอุปกรณ์',
+toast_synced: 'บันทึกการตั้งค่าการแข่งขันแล้ว',
+},
+ar: {
+f_bloodline: 'خط الدم (ESP Bloodline)',
+d_bloodline: 'يرسم خطًا منك إلى كل عدو، لتعرف مواقعهم دائمًا.',
+f_skin: 'مغير الملابس (Skin Changer)',
+d_skin: 'أوقفه للعب بزيّك الخاص. اختر الرأس والوجه والقناع والقميص والحذاء ثم احفظ.',
+this_device: 'ربط الجهاز',
+reset_device: 'إعادة تعيين الجهاز',
+toast_synced: 'تمت مزامنة إعدادات المباراة',
+}
+};
+let currentLang = localStorage.getItem('rezx_lang') || 'en';
+function cycleLanguage() {
+const langs = ['en', 'th', 'ar'];
+const nextIdx = (langs.indexOf(currentLang) + 1) % langs.length;
+currentLang = langs[nextIdx];
+localStorage.setItem('rezx_lang', currentLang);
+applyLanguage(currentLang);
+showToast(`Language: ${currentLang.toUpperCase()}`);
+}
+function applyLanguage(lang) {
+const t = I18N[lang] || I18N.en;
+document.querySelectorAll('.current-lang-label').forEach(el => el.textContent = lang.toUpperCase());
+const map = {
+'label-this-device': t.this_device,
+'btn-reset-text': t.reset_device,
+'label-feat-bloodline': t.f_bloodline,
+'desc-feat-bloodline': t.d_bloodline,
+'label-feat-skin': t.f_skin,
+'desc-feat-skin': t.d_skin,
+};
+for (const [id, val] of Object.entries(map)) {
+const el = document.getElementById(id);
+if (el) el.textContent = val;
+}
+}
+
+function getDeviceDetails() {
+const ua = navigator.userAgent;
+let os = 'Android';
+let model = 'Mobile Device';
+if (/iPhone/i.test(ua)) {
+os = 'iOS';
+model = 'Apple iPhone';
+const m = ua.match(/OS\s*([0-9_]+)/i);
+if (m) os += ' ' + m[1].replace(/_/g, '.');
+} else if (/iPad/i.test(ua)) {
+os = 'iPadOS';
+model = 'Apple iPad';
+} else if (/Android/i.test(ua)) {
+os = 'Android';
+model = 'Android Device';
+const m = ua.match(/Android\s*([0-9\.]+)/i);
+if (m) os += ' ' + m[1];
+} else if (/Windows/i.test(ua)) {
+os = 'Windows';
+model = 'PC Station';
+} else if (/Macintosh/i.test(ua)) {
+os = 'macOS';
+model = 'Apple Mac';
+}
+return { model, os, full: `${model} · ${os}` };
+}
+
+function openModalUpdates() {
+document.getElementById('modal-updates').classList.add('active');
+}
+function closeModalUpdates() {
+document.getElementById('modal-updates').classList.remove('active');
+}
+function openResetModal() {
+document.getElementById('modal-reset-device').classList.add('active');
+}
+function closeResetModal() {
+document.getElementById('modal-reset-device').classList.remove('active');
+}
+function confirmDeviceReset() {
+closeResetModal();
+showToast('Device unlinked! Enter any random key to re-login.');
+forceLogoutKeyUser('Device reset complete');
+}
+
+function updateDeviceCard() {
+const s = currentSession;
+const dev = getDeviceDetails();
+const devModelLabel = document.getElementById('manage-device-model');
+const devHwidLabel = document.getElementById('manage-device-hwid');
+if (devModelLabel) {
+devModelLabel.textContent = (s && s.bound_device && s.bound_device.device_name) ? s.bound_device.device_name : dev.full;
+}
+if (devHwidLabel) {
+devHwidLabel.textContent = getDeviceId();
+}
+}
+
+function saveLocalFeatures(patch) {
+try {
+const prev = JSON.parse(localStorage.getItem(FEATURES_STORAGE_KEY) || '{}');
+const next = Object.assign({
+moco: 1,
+marker: 1,
+aimbot: 1,
+aim_height: 95,
+blood_line: 0,
+aimlag: 1,
+clothchanger: 0,
+cloth_hair: 0,
+cloth_face: 0,
+cloth_mask: 0,
+cloth_top: 0,
+cloth_bottom: 0,
+cloth_shoes: 0
+}, prev, patch);
+localStorage.setItem(FEATURES_STORAGE_KEY, JSON.stringify(next));
+return next;
+} catch (e) {
+return patch;
+}
+}
+
+function getLocalFeatures() {
+try {
+return JSON.parse(localStorage.getItem(FEATURES_STORAGE_KEY) || '{}');
+} catch (e) {
+return {};
+}
+}
+
+let aimDebounceTimer = null;
+function getAimDescription(pct) {
+pct = parseInt(pct, 10);
+if (pct >= 98) return `${pct}% MAXIMUM HEADLOCK`;
+if (pct >= 93) return `${pct}% EXTREME HEADLOCK`;
+if (pct >= 85) return `${pct}% PRO HEADSHOT`;
+if (pct >= 70) return `${pct}% BALANCED`;
+return `${pct}% LEGIT NECK`;
+}
+
+function updateDummyAim(pct) {
+pct = parseInt(pct, 10);
+const clampedPct = Math.max(50, Math.min(100, pct));
+const y = 124 - ((clampedPct - 50) / 50) * 90;
+const cx = 127;
+const laser = document.getElementById('laser-line');
+const crosshair = document.getElementById('aim-crosshair');
+const status = document.getElementById('dummy-lock-status');
+if (laser) {
+laser.setAttribute('y1', y);
+laser.setAttribute('y2', y);
+}
+if (crosshair) {
+crosshair.setAttribute('transform', `translate(${cx}, ${y})`);
+}
+let col = '#00ffc8';
+let label = '95% EXTREME HEADLOCK';
+let zoneId = 'zone-neck';
+let zoneShort = 'NECK';
+if (pct >= 98) {
+col = '#ff2a5f';
+label = '100% CRITICAL HEADSHOT';
+zoneId = 'zone-head';
+zoneShort = 'HEAD';
+} else if (pct >= 93) {
+col = '#00ffc8';
+label = '95% EXTREME HEADLOCK';
+zoneId = 'zone-neck';
+zoneShort = 'NECK';
+} else if (pct >= 85) {
+col = '#00e5ff';
+label = '90% HIGH COLLAR ELEVATION';
+zoneId = 'zone-chest';
+zoneShort = 'CHEST';
+} else if (pct >= 70) {
+col = '#ffd600';
+label = '75% MID CHEST LOCK';
+zoneId = 'zone-mid';
+zoneShort = 'MID';
+} else {
+col = '#8892b0';
+label = '50% CENTER MASS ASSIST';
+zoneId = 'zone-body';
+zoneShort = 'BODY';
+}
+['zone-head', 'zone-neck', 'zone-chest', 'zone-mid', 'zone-body'].forEach(id => {
+const el = document.getElementById(id);
+if (!el) return;
+el.classList.remove('hit-zone-active', 'hit-zone-critical');
+if (id === zoneId) {
+el.classList.add(pct >= 98 ? 'hit-zone-critical' : 'hit-zone-active');
+}
+});
+const teleZone = document.getElementById('dummy-tele-zone');
+if (teleZone) {
+teleZone.textContent = zoneShort;
+teleZone.style.color = col;
+}
+if (laser) laser.setAttribute('stroke', col);
+if (crosshair) {
+crosshair.querySelectorAll('line').forEach(l => l.setAttribute('stroke', col));
+const circles = crosshair.querySelectorAll('circle');
+if (circles[0]) circles[0].setAttribute('stroke', col);
+if (circles[1]) circles[1].setAttribute('fill', col);
+}
+if (status) {
+status.textContent = label;
+status.style.borderColor = col;
+status.style.color = col;
+status.style.background = col + '22';
+}
+}
+
+function updateDummyEspBadge(mocoOn, styleName, customColor) {
+const badge = document.getElementById('dummy-esp-tag');
+const txt = document.getElementById('dummy-esp-text');
+if (!badge || !txt) return;
+if (!mocoOn) {
+badge.className = 'dummy-esp-badge inactive';
+txt.textContent = 'ESP INACTIVE';
+badge.style.borderColor = 'rgba(255,255,255,0.15)';
+badge.style.color = '#8892b0';
+badge.style.background = 'rgba(255,255,255,0.05)';
+badge.style.boxShadow = 'none';
+return;
+}
+badge.className = 'dummy-esp-badge active';
+const style = (styleName || 'MOCO').toUpperCase();
+txt.textContent = `${style} ACTIVE`;
+const color = customColor || '#00ff66';
+badge.style.borderColor = color;
+badge.style.color = color;
+badge.style.background = color + '22';
+badge.style.boxShadow = `0 0 12px ${color}66`;
+}
+
+function updateAimUI(pct) {
+pct = parseInt(pct, 10);
+const slider = document.getElementById('aim-pct-slider');
+const badge = document.getElementById('aim-pct-badge');
+if (slider) slider.value = pct;
+if (badge) badge.textContent = getAimDescription(pct);
+document.querySelectorAll('.aim-rate-pill').forEach(btn => {
+if (parseInt(btn.textContent, 10) === pct) {
+btn.classList.add('active');
+} else {
+btn.classList.remove('active');
+}
+});
+updateDummyAim(pct);
+}
+
+function handleAimSlider(val) {
+const pct = parseInt(val, 10);
+updateAimUI(pct);
+if (aimDebounceTimer) clearTimeout(aimDebounceTimer);
+aimDebounceTimer = setTimeout(() => {
+syncAimPct(pct);
+}, 300);
+}
+
+function setAimPct(val) {
+const pct = parseInt(val, 10);
+updateAimUI(pct);
+syncAimPct(pct);
+}
+
+function syncAimPct(pct) {
+saveLocalFeatures({ aimbot: 1, aim_height: pct, hs_rate: pct });
+showToast(`Aimpoint Headshot: ${pct}% Active!`);
+}
+
+function handleFeatureToggle() {
+const mocoEl = document.getElementById('feat-marker');
+const f1 = mocoEl ? (mocoEl.checked ? 1 : 0) : 1;
+const f2 = document.getElementById('feat-aimpoint') ? (document.getElementById('feat-aimpoint').checked ? 1 : 0) : 1;
+const f3 = document.getElementById('feat-aimlag') ? (document.getElementById('feat-aimlag').checked ? 1 : 0) : 1;
+const f4 = document.getElementById('feat-bloodline') ? (document.getElementById('feat-bloodline').checked ? 1 : 0) : 0;
+const totalActive = f1 + f2 + f3 + f4;
+const counter = document.getElementById('features-counter');
+if (counter) counter.textContent = `${totalActive}/4 ACTIVE`;
+
+const slider = document.getElementById('aim-pct-slider');
+const aimPct = slider ? parseInt(slider.value, 10) : 95;
+const activeMarkPill = document.querySelector('.style-grid:not(#aim-presets-grid) .hud-pill.active');
+const styleName = activeMarkPill ? activeMarkPill.textContent.trim().toUpperCase() : 'MOCO (GREEN)';
+const markerVal = activeMarkPill ? parseInt(activeMarkPill.getAttribute('data-val') || '1', 10) : 1;
+const customColor = activeMarkPill ? (activeMarkPill.getAttribute('data-color') || '#00ff66') : '#00ff66';
+updateDummyEspBadge(f1 === 1, styleName, customColor);
+
+saveLocalFeatures({
+moco: f1,
+marker: f1 === 1 ? markerVal : 0,
+aimbot: f2,
+aim_height: aimPct,
+blood_line: f4,
+aimlag: f3
+});
+showToast(f1 === 0 ? 'ESP Moco: Disabled' : (I18N[currentLang] || I18N.en).toast_synced);
+}
+
+const DEFAULT_SKIN_CATALOG = {
+slots: {
+head: [[203000101, 'Criminal Red Mask Hat', 8, '🎩'], [203000205, 'Sakura Blossom Cap', 7, '🧢'], [203000312, 'Hip Hop Beanie', 7, '🎧'], [203000404, 'Cyber Phantom Hood', 6, '🥷']],
+face: [[204000102, 'Neon Visor Shades', 8, '🕶️'], [204000211, 'Arctic Face Paint', 7, '❄️'], [204000309, 'Valkyrie War Paint', 6, '⚡']],
+mask: [[205000104, 'Oni Samurai Mask', 8, '👹'], [205000219, 'Golden Skull Bandana', 7, '💀'], [205000333, 'Stealth Gas Mask', 6, '😷']],
+tshirt: [[206000101, 'Top Criminal Red Suit', 8, '🧥'], [206000215, 'Season 2 Hip Hop Hoodie', 8, '👕'], [206000340, 'Durex Cyber Jacket', 7, '⚡'], [206000422, 'Black Turtleneck', 6, '🖤']],
+underwear: [[207000103, 'Angelic Blue Pants', 8, '👖'], [207000214, 'Red Angelic Pants', 8, '🔥'], [207000308, 'Jazz Classic Trousers', 7, '🩳']],
+shoes: [[208000107, 'White Angelic Sneakers', 8, '👟'], [208000219, 'Cyber Neon Boots', 7, '🥾'], [208000315, 'Classic Black Kicks', 6, '👞']]
+}
+};
+
+const SKIN_SLOTS = [
+{ key: 'head', field: 'cloth_hair', label: 'HEAD', icon: '🎩' },
+{ key: 'face', field: 'cloth_face', label: 'FACE', icon: '😎' },
+{ key: 'mask', field: 'cloth_mask', label: 'MASK', icon: '🎭' },
+{ key: 'tshirt', field: 'cloth_top', label: 'T-SHIRT', icon: '👕' },
+{ key: 'underwear', field: 'cloth_bottom', label: 'UNDERWEAR', icon: '👖' },
+{ key: 'shoes', field: 'cloth_shoes', label: 'SHOES', icon: '👟' }
+];
+let skinCatalog = DEFAULT_SKIN_CATALOG;
+let skinState = {
+clothchanger: 0,
+cloth_hair: 0,
+cloth_face: 0,
+cloth_mask: 0,
+cloth_top: 0,
+cloth_bottom: 0,
+cloth_shoes: 0
+};
+let activePickerSlot = null;
+let pickerFilteredItems = [];
+let pickerPage = 1;
+const PICKER_PAGE_SIZE = 30;
+
+function loadSkinCatalog() {
+renderSkinSlots();
+return Promise.resolve(skinCatalog);
+}
+
+function findSkinItem(slotKey, itemId) {
+if (!itemId || itemId <= 0) return null;
+const list = (skinCatalog && skinCatalog.slots && skinCatalog.slots[slotKey]) || [];
+return list.find(it => it[0] === itemId) || null;
+}
+
+function renderSkinSlots() {
+const enabled = skinState.clothchanger > 0;
+const sw = document.getElementById('feat-skinchanger');
+if (sw) sw.checked = enabled;
+SKIN_SLOTS.forEach(s => {
+const btn = document.getElementById(`slot-btn-${s.key}`);
+const thumb = document.getElementById(`slot-thumb-${s.key}`);
+const nameEl = document.getElementById(`slot-name-${s.key}`);
+const idEl = document.getElementById(`slot-id-${s.key}`);
+const itemId = parseInt(skinState[s.field] || 0, 10);
+const item = findSkinItem(s.key, itemId);
+if (btn) {
+btn.disabled = !enabled;
+btn.classList.toggle('equipped', enabled && itemId > 0);
+}
+if (nameEl) nameEl.textContent = item ? item[1] : (itemId > 0 ? `Item #${itemId}` : 'Empty');
+if (idEl) idEl.textContent = `ID: ${itemId}`;
+if (thumb) thumb.textContent = (item && item[3]) ? item[3] : s.icon;
+});
+}
+
+function toggleSkinChanger(on) {
+skinState.clothchanger = on ? 1 : 0;
+renderSkinSlots();
+saveLocalFeatures({ clothchanger: skinState.clothchanger });
+showToast(on ? 'Skin Changer: Enabled' : 'Skin Changer: Disabled');
+}
+
+async function openSkinPicker(slotKey) {
+if (skinState.clothchanger <= 0) {
+showToast('Enable Skin Changer first');
+return;
+}
+activePickerSlot = SKIN_SLOTS.find(s => s.key === slotKey) || null;
+if (!activePickerSlot) return;
+const modal = document.getElementById('modal-skin-picker');
+const titleEl = document.getElementById('skin-picker-slot-title');
+const searchEl = document.getElementById('skin-picker-search');
+if (titleEl) titleEl.textContent = activePickerSlot.label;
+if (searchEl) searchEl.value = '';
+if (modal) modal.classList.add('active');
+await loadSkinCatalog();
+filterSkinPicker();
+}
+
+function closeSkinPicker() {
+const modal = document.getElementById('modal-skin-picker');
+if (modal) modal.classList.remove('active');
+activePickerSlot = null;
+}
+
+function filterSkinPicker() {
+if (!activePickerSlot || !skinCatalog || !skinCatalog.slots) return;
+const list = skinCatalog.slots[activePickerSlot.key] || [];
+const q = (document.getElementById('skin-picker-search')?.value || '').trim().toLowerCase();
+pickerFilteredItems = q
+? list.filter(it => String(it[1]).toLowerCase().includes(q) || String(it[0]).includes(q))
+: list;
+pickerPage = 1;
+renderSkinPickerPage();
+}
+
+function changeSkinPage(delta) {
+const totalPages = Math.max(1, Math.ceil(pickerFilteredItems.length / PICKER_PAGE_SIZE));
+pickerPage = Math.max(1, Math.min(totalPages, pickerPage + delta));
+renderSkinPickerPage();
+}
+
+function renderSkinPickerPage() {
+const gridEl = document.getElementById('skin-picker-grid');
+const countEl = document.getElementById('skin-picker-count');
+const pageInfoEl = document.getElementById('skin-page-info');
+const prevBtn = document.getElementById('skin-page-prev');
+const nextBtn = document.getElementById('skin-page-next');
+if (!gridEl || !activePickerSlot) return;
+const total = pickerFilteredItems.length;
+const totalPages = Math.max(1, Math.ceil(total / PICKER_PAGE_SIZE));
+pickerPage = Math.max(1, Math.min(totalPages, pickerPage));
+const start = (pickerPage - 1) * PICKER_PAGE_SIZE;
+const slice = pickerFilteredItems.slice(start, start + PICKER_PAGE_SIZE);
+const currentId = parseInt(skinState[activePickerSlot.field] || 0, 10);
+if (countEl) countEl.textContent = `${total} items`;
+if (pageInfoEl) pageInfoEl.textContent = `${pickerPage} / ${totalPages}`;
+if (prevBtn) prevBtn.disabled = (pickerPage <= 1);
+if (nextBtn) nextBtn.disabled = (pickerPage >= totalPages);
+if (slice.length === 0) {
+gridEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:#71717a; font-size:12px;">No matching items found</div>';
+return;
+}
+gridEl.innerHTML = slice.map(it => {
+const id = it[0];
+const name = String(it[1] || `Item #${id}`).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rarity = parseInt(it[2] || 0, 10);
+const icon = it[3] || activePickerSlot.icon;
+const selCls = (id === currentId) ? ' selected' : '';
+const rarCls = rarity >= 6 ? ` rarity-${rarity}` : '';
+return `<button type="button" class="skin-picker-item${selCls}${rarCls}" onclick="selectSkinItem(${id})">
+<span class="skin-picker-icon-badge">${icon}</span>
+<span class="skin-picker-name">${name}</span>
+<span class="skin-picker-id">${id}</span>
+</button>`;
+}).join('');
+gridEl.scrollTop = 0;
+}
+
+function selectSkinItem(itemId) {
+if (!activePickerSlot) return;
+skinState[activePickerSlot.field] = parseInt(itemId || 0, 10);
+renderSkinSlots();
+closeSkinPicker();
+showToast('Item selected — tap SAVE LOADOUT to apply');
+}
+
+function saveSkinLoadout() {
+const btn = document.getElementById('btn-save-loadout');
+if (btn) btn.textContent = 'SAVING...';
+saveLocalFeatures(skinState);
+setTimeout(() => {
+if (btn) btn.textContent = 'SAVED!';
+showToast('Skin Loadout Saved & Synced!');
+setTimeout(() => { if (btn) btn.textContent = 'SAVE LOADOUT'; }, 1200);
+}, 200);
+}
+
+function resetSkinLoadout() {
+skinState.cloth_hair = 0;
+skinState.cloth_face = 0;
+skinState.cloth_mask = 0;
+skinState.cloth_top = 0;
+skinState.cloth_bottom = 0;
+skinState.cloth_shoes = 0;
+renderSkinSlots();
+saveSkinLoadout();
+}
+
+function loadRemoteFeatures() {
+const f = getLocalFeatures();
+const mocoEl = document.getElementById('feat-marker');
+if (mocoEl && typeof f.moco !== 'undefined') mocoEl.checked = (parseInt(f.moco, 10) === 1);
+const aimEl = document.getElementById('feat-aimpoint');
+if (aimEl && typeof f.aimbot !== 'undefined') aimEl.checked = (parseInt(f.aimbot, 10) === 1);
+const aimLagEl = document.getElementById('feat-aimlag');
+if (aimLagEl && typeof f.aimlag !== 'undefined') aimLagEl.checked = (parseInt(f.aimlag, 10) === 1);
+const bloodEl = document.getElementById('feat-bloodline');
+if (bloodEl && typeof f.blood_line !== 'undefined') bloodEl.checked = (parseInt(f.blood_line, 10) === 1);
+
+if (typeof f.clothchanger !== 'undefined') skinState.clothchanger = parseInt(f.clothchanger, 10);
+if (typeof f.cloth_hair !== 'undefined') skinState.cloth_hair = parseInt(f.cloth_hair, 10);
+if (typeof f.cloth_face !== 'undefined') skinState.cloth_face = parseInt(f.cloth_face, 10);
+if (typeof f.cloth_mask !== 'undefined') skinState.cloth_mask = parseInt(f.cloth_mask, 10);
+if (typeof f.cloth_top !== 'undefined') skinState.cloth_top = parseInt(f.cloth_top, 10);
+if (typeof f.cloth_bottom !== 'undefined') skinState.cloth_bottom = parseInt(f.cloth_bottom, 10);
+if (typeof f.cloth_shoes !== 'undefined') skinState.cloth_shoes = parseInt(f.cloth_shoes, 10);
+renderSkinSlots();
+
+if (f.aim_height) updateAimUI(f.aim_height);
+
+let activeStyleName = 'MOCO (GREEN)';
+let activeColor = '#00ff66';
+if (f.marker) {
+const mVal = parseInt(f.marker, 10);
+const pillMap = {
+1: { name: 'MOCO (GREEN)', color: '#00ff66' },
+2: { name: 'CLU (YELLOW)', color: '#ffd600' },
+3: { name: 'SHIROU (RED)', color: '#ff3366' },
+5: { name: 'IRIS (CYAN)', color: '#00e5ff' },
+7: { name: 'DREKI (PINK)', color: '#ec4899' },
+9: { name: 'PHANTOM', color: '#a855f7' },
+11: { name: 'ICE WALL', color: '#38bdf8' },
+14: { name: 'DREAMLAND', color: '#fbbf24' }
+};
+const item = pillMap[mVal];
+if (item) {
+activeStyleName = item.name;
+activeColor = item.color;
+}
+document.querySelectorAll('.style-grid:not(#aim-presets-grid) .hud-pill').forEach(p => {
+const pv = parseInt(p.getAttribute('data-val') || '0', 10);
+p.classList.toggle('active', pv === mVal);
+});
+}
+const f1 = mocoEl ? (mocoEl.checked ? 1 : 0) : 1;
+const f2 = aimEl ? (aimEl.checked ? 1 : 0) : 1;
+const f3 = aimLagEl ? (aimLagEl.checked ? 1 : 0) : 1;
+const f4 = bloodEl ? (bloodEl.checked ? 1 : 0) : 0;
+const counter = document.getElementById('features-counter');
+if (counter) counter.textContent = `${f1 + f2 + f3 + f4}/4 ACTIVE`;
+updateDummyEspBadge(f1 === 1, activeStyleName, activeColor);
+}
+
+function selectMarkStyle(el) {
+document.querySelectorAll('.style-grid:not(#aim-presets-grid) .hud-pill').forEach(p => p.classList.remove('active'));
+el.classList.add('active');
+const styleName = el.textContent.trim().toUpperCase();
+const markerVal = parseInt(el.getAttribute('data-val') || '1', 10);
+const customColor = el.getAttribute('data-color') || '#00ff66';
+localStorage.setItem('game_mark_style', styleName);
+localStorage.setItem('game_marker_val', markerVal);
+const mocoEl = document.getElementById('feat-marker');
+if (mocoEl && !mocoEl.checked) mocoEl.checked = true;
+updateDummyEspBadge(true, styleName, customColor);
+saveLocalFeatures({ marker: markerVal, moco: 1 });
+showToast(`Mark Style: ${styleName} (Active)`);
+}
+
+function handleSubFeature() {
+showToast('Trigger mode updated');
+}
+function openModalGuide() {
+document.getElementById('modal-guide').classList.add('active');
+}
+function closeModalGuide() {
+document.getElementById('modal-guide').classList.remove('active');
+}
+
+function forceLogoutKeyUser(msg) {
+localStorage.removeItem(STORAGE_KEY);
+localStorage.removeItem('rezx_session_v4');
+localStorage.removeItem('zerox_session_v4');
+localStorage.removeItem('zerox_session_v3');
+localStorage.removeItem('zerox_session_v2');
+currentSession = null;
+if (typeof timerInterval !== 'undefined' && timerInterval) {
+clearInterval(timerInterval);
+}
+const dash = document.getElementById('screen-dashboard');
+const unlock = document.getElementById('screen-unlock');
+if (dash) dash.style.display = 'none';
+if (unlock) unlock.style.display = 'flex';
+if (typeof showToast === 'function') {
+showToast(msg || 'Session closed');
+}
+}
+
+function handleLogout() {
+if (confirm('Are you sure you want to exit and switch keys?')) {
+forceLogoutKeyUser('Session closed');
+}
+}
+
+// Ambient Cyber-Mote Canvas Animation
+(function initAmbientCyberCanvas() {
+const canvas = document.getElementById('ambient-cyber-canvas');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+width = canvas.width = window.innerWidth;
+height = canvas.height = window.innerHeight;
+});
+const particles = [];
+const count = 42;
+const colors = ['#ffffff', '#a1a1aa', '#f43f5e', '#52525b'];
+for (let i = 0; i < count; i++) {
+particles.push({
+x: Math.random() * width,
+y: Math.random() * height,
+radius: Math.random() * 1.6 + 0.6,
+color: colors[Math.floor(Math.random() * colors.length)],
+vx: (Math.random() - 0.5) * 0.35,
+vy: (Math.random() - 0.5) * 0.35,
+alpha: Math.random() * 0.5 + 0.2,
+alphaDir: Math.random() > 0.5 ? 0.006 : -0.006
+});
+}
+function renderParticles() {
+ctx.clearRect(0, 0, width, height);
+particles.forEach(p => {
+p.x += p.vx;
+p.y += p.vy;
+if (p.x < 0) p.x = width;
+if (p.x > width) p.x = 0;
+if (p.y < 0) p.y = height;
+if (p.y > height) p.y = 0;
+p.alpha += p.alphaDir;
+if (p.alpha <= 0.1 || p.alpha >= 0.75) p.alphaDir = -p.alphaDir;
+ctx.beginPath();
+ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+ctx.fillStyle = p.color;
+ctx.globalAlpha = p.alpha;
+ctx.shadowBlur = 6;
+ctx.shadowColor = p.color;
+ctx.fill();
+});
+ctx.shadowBlur = 0;
+for (let i = 0; i < particles.length; i++) {
+for (let j = i + 1; j < particles.length; j++) {
+const dx = particles[i].x - particles[j].x;
+const dy = particles[i].y - particles[j].y;
+const dist = Math.hypot(dx, dy);
+if (dist < 105) {
+ctx.beginPath();
+ctx.moveTo(particles[i].x, particles[i].y);
+ctx.lineTo(particles[j].x, particles[j].y);
+ctx.strokeStyle = (particles[i].color === '#f43f5e' || particles[j].color === '#f43f5e')
+? 'rgba(244, 63, 94, 0.14)'
+: 'rgba(255, 255, 255, 0.08)';
+ctx.globalAlpha = (1 - dist / 105) * 0.85;
+ctx.lineWidth = 0.7;
+ctx.stroke();
+}
+}
+}
+ctx.globalAlpha = 1;
+requestAnimationFrame(renderParticles);
+}
+requestAnimationFrame(renderParticles);
+})();
+
+window.addEventListener('DOMContentLoaded', () => {
+try {
+const savedV2Region = localStorage.getItem('zerox_v2_region');
+const regEl = document.getElementById('happy-v2-region');
+if (regEl && savedV2Region) regEl.value = savedV2Region;
+} catch (e) {}
+
+const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('rezx_session_v4') || localStorage.getItem('zerox_session_v4');
+const savedStyle = localStorage.getItem('game_mark_style') || 'MOCO';
+let matchedPill = null;
+document.querySelectorAll('.style-grid:not(#aim-presets-grid) .hud-pill').forEach(p => {
+if (p.textContent.trim().toUpperCase().includes(savedStyle.toUpperCase())) {
+p.classList.add('active');
+matchedPill = p;
+} else {
+p.classList.remove('active');
+}
+});
+if (!matchedPill) {
+matchedPill = document.querySelector('.style-grid:not(#aim-presets-grid) .hud-pill');
+if (matchedPill) matchedPill.classList.add('active');
+}
+if (matchedPill) {
+updateDummyEspBadge(true, matchedPill.textContent.trim(), matchedPill.getAttribute('data-color'));
+}
+updateAimUI(document.getElementById('aim-pct-slider')?.value || 95);
+
+if (saved) {
+try {
+currentSession = JSON.parse(saved);
+renderDashboard();
+loadRemoteFeatures();
+return;
+} catch (e) {}
+}
+document.getElementById('screen-unlock').style.display = 'flex';
+applyLanguage(currentLang);
+});
+</script>
+</body>
+</html>
